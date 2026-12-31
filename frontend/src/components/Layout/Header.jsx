@@ -164,7 +164,7 @@ export default function Header() {
     <header className="ol-top relative z-50 flex h-10 flex-shrink-0 items-center justify-between border-b border-line bg-chrome px-4">
       <div className="flex items-center gap-4">
         <Link to="/app/dashboard" className="group flex items-center text-ink transition-opacity hover:opacity-80" aria-label="Folia dashboard">
-          <img src="/folia.svg" alt="" width="26" height="26"/>
+          <img src="/folia.svg" alt="" width="32" height="32"/>
         </Link>
 
         {id && (

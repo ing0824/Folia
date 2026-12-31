@@ -47,6 +47,9 @@ html:not(.light) .sheet-mat canvas{filter:brightness(.87)}
 .manuscript time{font-size:12px;color:var(--soft)}
 .resume{display:flex;gap:8px;align-items:center;background:#153f33ed;box-shadow:0 2px 8px #0001;color:white;position:absolute;bottom:12px;font-size:12px;font-weight:550;opacity:0;border-radius:20px;padding:6px 12px;transform:translateY(6px);transition:opacity .16s,transform .16s}
 .manuscript:hover .resume,.manuscript:focus-visible .resume{opacity:1;transform:translateY(0)}
+/* Keep the keyboard action above PDF canvases, even when WebKit suspends animations. */
+.manuscript .resume{z-index:2;pointer-events:none}
+.manuscript:focus-visible .resume{transition:none;transform:none}
 .writing{margin-bottom:clamp(32px,4.8vh,64px)}
 .index-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .index-title h2{font-size:25px}

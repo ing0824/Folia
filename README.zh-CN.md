@@ -8,15 +8,19 @@
 <p align="center">
   <a href="README.md">English</a> · 简体中文 · <a href="docs/BUILD.md">构建指南</a> · <a href="CONTRIBUTING.md">参与贡献</a>
 </p>
-<p align="center"><sub>Folia Local 1.5.1-rc.2 · Folia 项目修改版 · 2026-12-31</sub></p>
+<p align="center"><sub>Folia Local 1.5.1-rc.3 · Folia 项目修改版 · 2026-12-31</sub></p>
 
 把可信的论文源码 ZIP 导入 Folia，就可以在本机并排编辑源码和查看 PDF。需要多轮编译的稿件可以单独延长时限。写作无需 Folia 账号或云端编译服务。
 
-![Folia Local 用 XeLaTeX 编译中文观测笔记，左侧为文件树，中间为源码，右侧为实际 PDF](docs/assets/editor-zh.png)
+## 从书稿库继续写作
+
+输入项目名快速查找，或从最近的稿件继续写作。下方四张缩略页均来自本地编译的 PDF。
+
+![Folia 首页，包含左侧文件夹、搜索框、四张近期稿件缩略页和 Continue 入口](docs/assets/library.png)
 
 ## 编译第一篇稿件
 
-**Folia Local 1.5.1-rc.2** 是公开源码候选版。请准备原生 arm64 终端、Xcode 命令行工具、Python 3，以及 [MacTeX](https://tug.org/mactex/) 或已有的等效 TeX 环境。具体引擎和宏包请看[构建指南](docs/BUILD.md)。
+**Folia Local 1.5.1-rc.3** 是公开源码候选版。请准备原生 arm64 终端、Xcode 命令行工具、Python 3，以及 [MacTeX](https://tug.org/mactex/) 或已有的等效 TeX 环境。具体引擎和宏包请看[构建指南](docs/BUILD.md)。
 
 进入干净的源码目录后运行以下命令。第一条会下载并校验指定版本的 Node.js，按锁文件安装依赖，构建应用并测试两篇示例。第二条会打开本机构建的应用。
 
@@ -31,6 +35,8 @@ open "$(cat build/last-path.txt)"
 4. 在 **File** 菜单导出 PDF 或源码 ZIP。压缩包可能包含稿件目录内未使用的文件，分享前请检查内容。
 
 ## 日常写作
+
+![Folia Local 用 XeLaTeX 编译中文观测笔记，左侧为文件树，中间为源码，右侧为实际 PDF](docs/assets/editor-zh.png)
 
 | 需要做什么 | 操作 |
 | --- | --- |

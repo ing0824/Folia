@@ -72,6 +72,7 @@ docs/BUILD.md	added	-
 docs/assets/editor-zh.png	original screenshot 2026-12-31	-
 docs/assets/editor.png	original screenshot 2026-12-31	-
 docs/assets/folia.svg	added	-
+docs/assets/library.png	original screenshot 2026-12-31	-
 docs/assets/platform.svg	added	-
 examples/chinese/main.tex	added	-
 examples/english/main.tex	added	-
@@ -80,7 +81,7 @@ frontend/package-lock.json	changed	05b37f77b72ec7e6b17c220e4b010b3340b8d23d50424
 frontend/package.json	changed	e688a266009d8851db021ee5c7005cfd03dacd14b90aa03e770471a682625b82
 frontend/postcss.config.js	unchanged	190c877db466995bf1482f4a16abd06e04a89ede3119341e2a86ff96e1737b27
 frontend/public/OVERLEAF-LICENSE.txt	unmodified license text	-
-frontend/public/folia.svg	added	-
+frontend/public/folia.svg	original SVG 2026-12-31	-
 frontend/src/App.jsx	changed	f33b2d4af5f8e5eafbe31613000afdf521a888bd10ed024ff25ac4991e56eaf0
 frontend/src/Desk.jsx	added	-
 frontend/src/FolderTree.jsx	added	-
@@ -166,6 +167,13 @@ frontend/test/toolbarSnippets.test.js	unchanged	69a64960e2a2283b77fef8b0f37f24b5
 frontend/test/wordCount.test.js	unchanged	5af45610a216935e7f8a71cbfbc9269c25bef7cfbdece389eff4976ff9f828c6
 frontend/vite.config.js	changed	c85a4c354a1d0bfa095eb95fa61610ab811f2c64cf4af3f0552cf82131e90b31
 mac/Info.plist	added	-
+mac/icon-png/1024.png	original icon export 2026-12-31	-
+mac/icon-png/128.png	original icon export 2026-12-31	-
+mac/icon-png/16.png	original icon export 2026-12-31	-
+mac/icon-png/256.png	original icon export 2026-12-31	-
+mac/icon-png/32.png	original icon export 2026-12-31	-
+mac/icon-png/512.png	original icon export 2026-12-31	-
+mac/icon-png/64.png	original icon export 2026-12-31	-
 mac/icon.swift	added	-
 mac/main.swift	added	-
 mac/move.c	added	-

@@ -7,7 +7,7 @@ import notice from '../../../../NOTICE?raw';
 import license from '../../../../LICENSE?raw';
 export default function About(){
   return <article className="bg-surface p-8 rounded-xl space-y-5">
-    <h1 className="text-2xl font-bold">Folia Local · 1.5.1-rc.2</h1>
+    <h1 className="text-2xl font-bold">Folia Local · 1.5.1-rc.3</h1>
     <p>Modified 2026-12-31 by the Folia project. Independent of the upstream developers and Overleaf.</p>
     <p>Based on TexOwl by Ripon Chandra Malo and Matily<br/>https://github.com/MatilyLabs/TexOwl</p>
     <p>Copyright (C) 2026 Ripon Chandra Malo and Matily. AGPL-3.0-only with additional terms. No warranty. See NOTICE, CHANGES and THIRD_PARTY.md in the source. This build uses local TeX and has no AI or cloud connection.</p>

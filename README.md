@@ -8,15 +8,19 @@
 <p align="center">
   English · <a href="README.zh-CN.md">简体中文</a> · <a href="docs/BUILD.md">Build guide</a> · <a href="CONTRIBUTING.md">Contribute</a>
 </p>
-<p align="center"><sub>Folia Local 1.5.1-rc.2 · Modified by the Folia project, 2026-12-31</sub></p>
+<p align="center"><sub>Folia Local 1.5.1-rc.3 · Modified by the Folia project, 2026-12-31</sub></p>
 
 Open a trusted project ZIP, edit the source beside its PDF, and compile with the TeX installation on your Mac. If a paper needs several passes, set a longer time limit for that project. No Folia account or hosted compiler is required.
 
-![Folia Local showing the source, outline, chart and compiled PDF of A tide in six readings](docs/assets/editor.png)
+## Your manuscript library
+
+Search by project name or pick up where you left off. The four previews below come from locally compiled PDFs.
+
+![Folia project library showing folders, search, four paper previews and the Continue shortcut](docs/assets/library.png)
 
 ## Start with one paper
 
-**Folia Local 1.5.1-rc.2** is a source release candidate. You need a native arm64 terminal, Xcode Command Line Tools, Python 3 and [MacTeX](https://tug.org/mactex/) or an equivalent TeX installation. The [build guide](docs/BUILD.md) lists the required engines and packages.
+**Folia Local 1.5.1-rc.3** is a source release candidate. You need a native arm64 terminal, Xcode Command Line Tools, Python 3 and [MacTeX](https://tug.org/mactex/) or an equivalent TeX installation. The [build guide](docs/BUILD.md) lists the required engines and packages.
 
 From a clean source checkout, run the following commands. The first downloads and verifies a pinned Node.js archive, installs locked dependencies, builds the app and tests both example papers. The second opens the resulting local build.
 
@@ -31,6 +35,8 @@ open "$(cat build/last-path.txt)"
 4. Use **File** to export the PDF or source ZIP. Check the contents before sharing. The ZIP can include unused files in the manuscript folder.
 
 ## While you write
+
+![Folia Local showing the source, outline, chart and compiled PDF of A tide in six readings](docs/assets/editor.png)
 
 | Task | In Folia |
 | --- | --- |

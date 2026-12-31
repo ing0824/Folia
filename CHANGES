@@ -1,4 +1,4 @@
-Folia Local 1.5.1-rc.2 — independent modified version, 2026-12-31
+Folia Local 1.5.1-rc.3 — independent modified version, 2026-12-31
 Based on TexOwl by Ripon Chandra Malo and Matily
 https://github.com/MatilyLabs/TexOwl
 
@@ -27,6 +27,14 @@ Changes by the Folia project relative to that upstream release
   background status polling, timeout guidance, cancellation and retry checks.
   Updated public dependencies, build tooling, terminal verification, attribution,
   notices, language guides and the smoke suite.
+
+Changes in 1.5.1-rc.3 relative to rc.2, 2026-12-31
+* Use the original Folia open book and two-tone leaf quill for the window,
+  library, favicon, README lockup and macOS app. Build the ICNS locally
+  from the approved SVG's original lossless size-specific exports.
+* Show Continue immediately on keyboard focus above the PDF thumbnail.
+* Show both the library and the editor in the English and Chinese guides.
+  The screenshots are from the running application with synthetic examples.
 
 Changes in 1.5.1-rc.2 relative to rc.1, 2026-12-31
 * Added a native Save command and a shared immediate-save path for the menu,

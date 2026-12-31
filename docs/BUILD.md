@@ -2,7 +2,7 @@
 
 [English](../README.md) · [简体中文](../README.zh-CN.md)
 
-Folia project · 2026-12-31 · 1.5.1-rc.2
+Folia project · 2026-12-31 · 1.5.1-rc.3
 
 ## Requirements · 构建条件
 

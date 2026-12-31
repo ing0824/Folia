@@ -86,7 +86,7 @@ export default function MainLayout(){
   return <main className="study">
     <style>{libraryStyle}</style>
     <aside className="study-side">
-      <div className="pen-brand" aria-label="Folia"><img src="/folia.svg" width="27" height="27" alt=""/><span>Folia</span></div>
+      <div className="pen-brand" aria-label="Folia"><img src="/folia.svg" width="32" height="32" alt=""/><span>Folia</span></div>
       <button className="primary-ink" onClick={openCreate}><Plus size={17}/>New project<kbd>⌘ T</kbd></button>
       <div className="study-links">
         <Link {...desk.moves.target('')} to="/app/projects" onClick={()=>{exitSearch();desk.selectFolder('')}} aria-current={!folder&&/projects|dashboard/.test(location.pathname)?'page':undefined}><BookOpen/>Library</Link>
