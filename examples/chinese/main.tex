@@ -1,0 +1,41 @@
+% !TeX program = xelatex
+% Original Folia example, 2026-12-31.
+\documentclass[UTF8,fontset=fandol]{ctexart}
+\usepackage[paperwidth=165mm,paperheight=214mm,margin=20mm]{geometry}
+\usepackage{xcolor,booktabs}
+\definecolor{pine}{HTML}{154E40}
+\pagestyle{empty}
+
+\begin{document}
+\noindent{\color{pine}\small 海岸观测笔记 \hfill 02 / COAST}
+\par\smallskip{\color{pine}\hrule}
+\vspace{6mm}
+\noindent{\LARGE 潮位的日内变化}\par
+\medskip
+\noindent{\small 以下数字仅用于演示中文排版，均为虚构数据。}
+
+\section*{观测方法}
+我们每两小时记录一次水面相对固定标记的高度。
+从清晨到正午，潮位升高了 32 厘米。
+到下午四点，水面回到清晨的高度。
+
+\begin{center}
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    时刻 & 06:00 & 08:00 & 10:00 & 12:00 & 14:00 & 16:00 \\
+    \midrule
+    高度（cm）& 24 & 38 & 52 & 56 & 40 & 24 \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\section*{平均潮位}
+以 $h_i$ 表示第 $i$ 次观测的潮位。
+对这六个等间隔样本取算术平均值，得到
+\[
+  \bar{h}=\frac{1}{6}\sum_{i=1}^{6} h_i
+         =39\,\mathrm{cm}.
+\]
+六次观测中，正午的读数最高，比平均值高 17 厘米。
+这些离散读数不足以确定一天中高潮出现的准确时刻。
+\end{document}

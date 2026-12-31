@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Modified by the Folia project, 2026-12-31. See CHANGES. -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>Folia Local</string>
+<key>CFBundleDisplayName</key><string>Folia Local</string>
+<key>CFBundleIdentifier</key><string>org.folia.localworkbench</string>
+<key>CFBundleVersion</key><string>15</string>
+<key>CFBundleIconFile</key><string>Folia</string>
+<key>CFBundleShortVersionString</key><string>1.5.1</string>
+
+<key>CFBundleExecutable</key><string>FoliaLocal</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+<key>NSHumanReadableCopyright</key><string>Based on TexOwl by Ripon Chandra Malo and Matily — https://github.com/MatilyLabs/TexOwl — AGPL-3.0-only</string>
+</dict></plist>

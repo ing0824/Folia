@@ -1,0 +1,56 @@
+% Original Folia example, 2026-12-31.
+\documentclass[11pt]{article}
+\usepackage[paperwidth=165mm,paperheight=214mm,margin=19mm]{geometry}
+\usepackage{xcolor,booktabs}
+\definecolor{pine}{HTML}{154E40}
+\definecolor{mist}{HTML}{88B9A3}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+
+\begin{document}
+{\color{pine}\sffamily\small FIELD NOTES \hfill 01 / COAST}
+\par\smallskip{\color{pine}\hrule}
+\vspace{6mm}
+{\LARGE\bfseries A tide in six readings}\par
+\medskip
+{\itshape A worked example with synthetic data}
+
+\section*{At the waterline}
+Every two hours we note the height of the tide
+against a fixed marker. The water rises by
+32 cm before falling back to its initial level.
+
+\begin{center}
+  \setlength{\unitlength}{1mm}
+  \begin{picture}(105,38)
+    \color{mist}
+    \put(2,0){\rule{12mm}{12mm}}
+    \put(20,0){\rule{12mm}{19mm}}
+    \put(38,0){\rule{12mm}{26mm}}
+    \color{pine}
+    \put(56,0){\rule{12mm}{28mm}}
+    \put(62,31){\makebox(0,0){\small 56 cm}}
+    \color{mist}
+    \put(74,0){\rule{12mm}{20mm}}
+    \put(92,0){\rule{12mm}{12mm}}
+  \end{picture}
+
+  \small
+  \begin{tabular*}{108mm}{@{\extracolsep{\fill}}cccccc}
+    \toprule
+    06:00 & 08:00 & 10:00 & 12:00 & 14:00 & 16:00 \\
+    24 & 38 & 52 & 56 & 40 & 24 \\
+    \bottomrule
+  \end{tabular*}
+\end{center}
+{\small\textbf{Figure 1.} Height above the marker, in centimetres.}
+
+\section*{A short calculation}
+For $n$ equally spaced samples, the arithmetic
+mean gives each reading the same weight:
+\[
+  \bar{h} = \frac{1}{n}\sum_{i=1}^{n}h_i
+          = 39\,\mathrm{cm}.
+\]
+The noon reading is 17 cm above the mean.
+\end{document}

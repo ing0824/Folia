@@ -1,0 +1,234 @@
+/* Modified by the Folia project, 2026-12-31. See CHANGES. */
+/* OpenLeaf local edition • modified 2026-12-30 • see CHANGES */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   TexOwl design tokens: "Mercury Dusk"
+   Default (night): soft charcoal with a faint violet cast.
+   Light:           cool white surfaces, same periwinkle accent.
+   Accent:          periwinkle #5B6CF0 at night, #4F5FE3 in light.
+                    Solid accent fills mark only the selected file
+                    and the primary action.
+   Code colors live in Editor/extensions/editorTheme.js
+   ("Dusk Contrast"); keep the two files in sync.
+   Values are RGB triplets so Tailwind alpha modifiers work
+   (e.g. bg-accent/10).
+   ============================================================ */
+:root {
+  --chrome: 21 21 27;        /* #15151B  top bars, menus        */
+  --rail: 17 17 22;          /* #111116  icon rail, app ground  */
+  --panel: 21 21 27;         /* #15151B  file tree, cards       */
+  --surface: 24 24 31;       /* #18181F  editor ground          */
+  --line: 38 38 47;          /* #26262F  borders, dividers      */
+  --sel: 34 34 44;           /* #22222C  hover / neutral lift   */
+  --ink: 236 236 241;        /* #ECECF1  primary text           */
+  --muted: 138 138 152;      /* #8A8A98  secondary text         */
+  --accent: 91 108 240;      /* #5B6CF0  periwinkle             */
+  --accent-ink: 255 255 255; /* #FFFFFF  text on accent         */
+  --accent-hi: 112 127 245;  /* #707FF5  accent hover           */
+  --well: 13 13 17;          /* #0D0D11  PDF well               */
+  --good: 76 195 138;        /* #4CC38A                          */
+  --danger: 255 123 114;     /* #FF7B72                          */
+  --warn: 227 179 65;        /* #E3B341                          */
+  /* File-type icon colors (Common/FileIcon.jsx), matched to Dusk Contrast */
+  --ft-tex: 142 155 255;     /* #8E9BFF */
+  --ft-main: 227 197 126;    /* #E3C57E  owl gold for the main file */
+  --ft-bib: 255 166 87;      /* #FFA657 */
+  --ft-pdf: 255 123 114;     /* #FF7B72 */
+  --ft-img: 121 192 255;     /* #79C0FF */
+  --ft-md: 210 168 255;      /* #D2A8FF */
+  --ft-sty: 126 231 135;     /* #7EE787 */
+  --ft-gen: 138 138 152;     /* #8A8A98 */
+  --ft-folder: 124 134 176;  /* #7C86B0 */
+  color-scheme: dark;
+}
+
+html.light {
+  --chrome: 241 241 245;     /* #F1F1F5 */
+  --rail: 234 234 240;       /* #EAEAF0 */
+  --panel: 246 246 248;      /* #F6F6F8 */
+  --surface: 255 255 255;    /* #FFFFFF */
+  --line: 227 227 234;       /* #E3E3EA */
+  --sel: 233 233 240;        /* #E9E9F0 */
+  --ink: 23 23 30;           /* #17171E */
+  --muted: 108 108 122;      /* #6C6C7A */
+  --accent: 79 95 227;       /* #4F5FE3 */
+  --accent-ink: 255 255 255; /* #FFFFFF */
+  --accent-hi: 68 83 214;    /* #4453D6 */
+  --well: 233 233 238;       /* #E9E9EE */
+  --good: 31 157 99;         /* #1F9D63 */
+  --danger: 207 34 46;       /* #CF222E */
+  --warn: 154 103 0;         /* #9A6700 */
+  --ft-tex: 79 95 227;       /* #4F5FE3 */
+  --ft-main: 154 103 0;      /* #9A6700 */
+  --ft-bib: 194 98 10;       /* #C2620A */
+  --ft-pdf: 207 34 46;       /* #CF222E */
+  --ft-img: 9 105 218;       /* #0969DA */
+  --ft-md: 130 80 223;       /* #8250DF */
+  --ft-sty: 26 127 55;       /* #1A7F37 */
+  --ft-gen: 108 108 122;     /* #6C6C7A */
+  --ft-folder: 108 118 166;  /* #6C76A6 */
+  color-scheme: light;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Slim, theme-aware scrollbars everywhere */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--line)) transparent;
+}
+*::-webkit-scrollbar { width: 9px; height: 9px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: rgb(var(--line));
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover { background-color: rgb(var(--muted)); }
+
+::selection {
+  background: rgb(var(--accent) / 0.30);
+}
+
+/* PDF.js text layer — absolutely positioned transparent overlay for selecting text on double-click */
+.pdf-text-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  opacity: 1; /* Keep the actual selection highlights visible */
+  line-height: 1.0;
+  pointer-events: none;
+}
+
+/* A page shown turned (a landscape page): pdf.js lays the text out for the
+   page as it was written and marks the layer, which is turned here. */
+.pdf-text-layer { transform-origin: 0 0; }
+.pdf-text-layer[data-main-rotation="90"] { right: auto; bottom: auto; transform: rotate(90deg) translateY(-100%); }
+.pdf-text-layer[data-main-rotation="180"] { transform: rotate(180deg) translate(-100%, -100%); }
+.pdf-text-layer[data-main-rotation="270"] { right: auto; bottom: auto; transform: rotate(270deg) translateX(-100%); }
+
+.pdf-text-layer span,
+.pdf-text-layer br {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+  pointer-events: all;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.pdf-text-layer ::selection {
+  background: rgb(var(--accent) / 0.35);
+  color: transparent;
+}
+
+/* File-type icons: the glyph is cut out in the row's background color.
+   On the solid selected row (tree focused) the icon turns white and the
+   cut-out takes the accent, so it reads as a white page on violet. */
+.file-icon { --file-icon-knock: rgb(var(--panel)); }
+.file-tree:focus-within .file-row-active .file-icon {
+  color: rgb(var(--accent-ink)) !important;
+  --file-icon-knock: rgb(var(--accent));
+}
+
+/* Split-pane drag handle */
+.split-handle {
+  width: 5px;
+  cursor: col-resize;
+  flex-shrink: 0;
+  background: rgb(var(--line));
+  transition: background-color 120ms ease;
+}
+.split-handle:hover,
+.split-handle.dragging {
+  background: rgb(var(--accent));
+}
+/* The same handle lying flat: the top edge of the compilation log. */
+.split-handle-row {
+  width: auto;
+  height: 5px;
+  cursor: row-resize;
+}
+.split-handle:focus-visible {
+  outline: none;
+  background: rgb(var(--accent));
+}
+
+/* Links in the compiled PDF (see PdfViewer). */
+.pdf-link {
+  cursor: pointer;
+  border-radius: 2px;
+}
+.pdf-link:hover,
+.pdf-link:focus-visible {
+  background: rgb(var(--accent) / 0.18);
+  outline: 1px solid rgb(var(--accent) / 0.55);
+}
+
+/* Dashboard share banner: a slow light sweep and a small bob of the logo. */
+.share-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, rgb(var(--accent) / 0.08) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: share-sweep 6s ease-in-out 1.5s infinite;
+}
+@keyframes share-sweep {
+  0% { transform: translateX(-100%); }
+  30%, 100% { transform: translateX(100%); }
+}
+.share-banner-owl { animation: share-bob 3.5s ease-in-out infinite; }
+@keyframes share-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .share-banner::after, .share-banner-owl { animation: none; }
+}
+
+html.light {
+ --chrome: 245 247 250; --rail: 232 237 243; --well: 235 239 245; --panel: 248 249 252;
+ --ink: 30 44 63; --line: 210 218 228; --muted: 75 92 113; --sel: 218 233 248;
+ --accent: 16 130 65; --accent-hi: 11 107 53; --ft-tex: 18 113 72; --good: 14 120 60;
+}
+html:not(.light){--accent: 25 145 83; --accent-hi: 16 120 65;}
+html.light .ol-rail{background:#34455e;--muted:212 222 235;--ink:255 255 255;--accent:255 255 255;--chrome:73 94 119;--line:48 66 84}
+html.light .ol-rail button.border-accent{border-color:#59d790}
+body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif}
+.ol-top{background:#253448;color:white;border-color:#192538;flex-shrink:0}
+.ol-top > div > a,.ol-top > div > button,.ol-top nav button[aria-haspopup]{color:#fff}
+.ol-top > div > button:hover,.ol-top nav button[aria-haspopup]:hover,.ol-top nav button[aria-expanded=true]{background:#40536c}
+.ol-action,.ol-import{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 12px;border-radius:24px;font-size:14px;font-weight:600}
+.ol-action{color:white;background:#108241}
+.ol-action:hover{background:#096531}
+.ol-import{border:1px solid rgb(var(--line))}
+.ol-import:hover{background:rgb(var(--sel))}
+.cm-editor .cm-content{font-family:Menlo,monospace;line-height:1.5}
+.cm-editor .cm-gutters{font-family:Menlo,monospace;line-height:1.5}
+.cm-editor .cm-panel.cm-search{padding:7px 12px;line-height:2.1}
+html.light .cm-search input{background:white;color:#23334a}
+.cm-search .cm-button {border-radius:5px;padding:2px 8px}
+html.light .cm-editor .cm-activeLine{background-color:#f1f7fd}

@@ -1,0 +1,41 @@
+/* Modified by the Folia project, 2026-12-31. See CHANGES. */
+/* OpenLeaf 1.2 · 2026-12-30 */
+.library-left {width:clamp(183px,17vw,236px);padding:18px 14px;flex-shrink:0}
+.library-left .ol-import,.library-left .ol-action{padding:10px 8px;font-size:13px}
+.ol-library{container:library / inline-size}
+.ol-library-body{padding:clamp(14px,2.35vw,38px);margin:auto;max-width:1500px}
+div.ol-local-row{grid-template-columns:minmax(0,1fr) 120px 84px 124px;gap:10px}
+.ol-local-row .ol-row-actions{opacity:1}
+.ol-heading{overflow-wrap:anywhere;min-width:0}
+.ol-heading+div{flex-shrink:0}
+@container library (max-width:840px){div.ol-local-row{grid-template-columns:minmax(0,1fr) 106px 122px}.ol-local-row>:nth-child(3){display:none}.ol-library-card{padding:16px}}
+@container library (max-width:650px){div.ol-local-row{grid-template-columns:minmax(0,1fr) 120px;padding-left:3px;padding-right:3px}.ol-local-row>:nth-child(2){display:none}.ol-library-card>div:first-child{align-items:flex-start;flex-wrap:wrap;gap:8px}.ol-library-body{padding:14px}}
+.nav-ol,.ol-loc,.ol-undo,.dirs-tools,.dirs-picker header,.dirs-picker footer,.dirs-filter,.dirs-list>div,.dirs-picker button{display:flex;align-items:center;gap:9px}
+.nav-ol{padding:9px 12px;border-radius:7px;font-size:14px;font-weight:600}.nav-ol:hover{background:rgb(var(--chrome))}
+.ol-loc,.dirs-filter,.dirs-tools input{border:1px solid rgb(var(--line));border-radius:8px;background:rgb(var(--surface));padding:9px 11px;font-size:13px;width:100%}
+.ol-loc span,.dirs-tools span,.dirs-list span{flex:1;text-align:left;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.ol-undo{background:rgb(var(--sel));padding:12px 18px;margin-bottom:15px;border-radius:8px;font-size:14px;justify-content:space-between}
+.ol-undo button{font-weight:600;color:rgb(var(--accent))}
+.dirs-shade{background:#10192155;position:fixed;inset:0;z-index:170;display:grid;place-items:center;color:rgb(var(--ink))}
+.dirs-picker{border-radius:15px;width:min(620px,90vw);background:rgb(var(--panel));box-shadow:0 16px 55px #05142640;padding:19px 22px;font-size:14px}
+.dirs-picker header{font-size:17px;margin-bottom:14px}.dirs-picker header button{margin-left:auto}.dirs-picker button:not(.ol-action){padding:8px;border-radius:6px;flex-shrink:0}
+.dirs-picker button:not(.ol-action):not(:disabled):hover{background:rgb(var(--chrome))}
+.dirs-tools{margin:6px 0}.dirs-tools span{direction:ltr;text-align:left;color:rgb(var(--muted));font-size:13px}
+.dirs-filter input{background:none;min-width:0;flex:1}
+.dirs-picker .dirs-filter input[type="search"]:focus{outline:none!important;box-shadow:none!important;border-color:transparent;-webkit-appearance:none}
+.dirs-picker .dirs-filter:focus-within{border-color:#098842;box-shadow:0 0 0 2px #09884215}
+.dirs-list{margin:12px 0;overflow:auto;height:min(285px,38vh)}.dirs-list>div{margin:2px 0;border-radius:6px}.dirs-list>div[data-current=true]{background:rgb(var(--sel))}
+.dirs-list button:first-child{flex:1;min-width:0;flex-shrink:1}.dirs-picker footer{padding-top:14px;border-top:1px solid rgb(var(--line))}.dirs-picker small{color:rgb(var(--muted));font-size:12px}.dirs-picker footer small{flex:1}
+.dirs-picker .ol-action{flex-shrink:0}.dirs-picker .ol-action:disabled{opacity:.5}
+.doc-bar,.doc-tabs,.doc-tab,.doc-tab button,.tab-list{display:flex;align-items:center}
+.doc-bar{height:34px;min-height:34px;background:rgb(var(--chrome));border-bottom:1px solid rgb(var(--line));padding:3px 3px 0;gap:3px}
+.doc-tabs{min-width:0;flex:1;overflow-x:auto;height:100%;scrollbar-width:thin}
+.doc-tab{max-width:235px;flex-shrink:0;height:100%;padding:0 5px 0 10px;gap:8px;border:1px solid transparent;border-right-color:rgb(var(--line));font-size:12px;color:rgb(var(--muted));user-select:none;-webkit-user-select:none}
+.doc-tab:hover{background:rgb(var(--sel));border-radius:6px 6px 0 0}.doc-tab[data-active-tab]{background:rgb(var(--surface));border:1px solid rgb(var(--line));border-top:2px solid rgb(var(--accent));border-bottom-color:transparent;color:rgb(var(--ink));font-weight:600;border-radius:7px 7px 0 0}
+.doc-tab button{gap:6px;height:100%;min-width:0}.doc-tab span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.doc-tab svg{flex:none}
+.doc-tab .tab-close,.tab-list{height:20px;width:20px;justify-content:center;border-radius:6px;flex-shrink:0}
+.doc-tab .tab-close:hover,.tab-list:hover{background:rgb(var(--well))}.tab-dirty{color:rgb(var(--accent));font-size:10px}
+.tab-menu{position:fixed;z-index:155;background:rgb(var(--panel));color:rgb(var(--ink));width:274px;max-height:54vh;overflow:auto;padding:5px;border:1px solid rgb(var(--line));border-radius:10px;box-shadow:0 10px 30px #10211e25}
+.tab-menu button{display:flex;width:100%;text-align:left;padding:7px 10px;font-size:13px;align-items:center;gap:6px;border-radius:6px}
+.tab-menu button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.tab-menu button:not(:disabled):hover{background:rgb(var(--sel))}.tab-menu button:nth-child(5){border-bottom:1px solid rgb(var(--line))}

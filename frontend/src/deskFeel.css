@@ -1,0 +1,43 @@
+/* Modified by the Folia project, 2026-12-31. See CHANGES. */
+/* Desk-only library controls. Do not style the editor or PDF. */
+.study .desk-records .desk-record{position:relative;cursor:default;outline:none;-webkit-user-select:none;user-select:none;transition:none;border-radius:6px}
+.study .desk-record .record-open,.study .desk-record .record-open:hover{cursor:default;color:var(--type);background:none}
+.study .desk-records .desk-record:hover{background:color-mix(in srgb,var(--pine) 6%,var(--paper))}
+.study .desk-records .desk-record[aria-selected=true]{background:color-mix(in srgb,var(--pine) 14%,var(--paper));color:var(--type);border-color:transparent}
+.study .desk-records .desk-record[aria-selected=true] .record-open,.study .desk-records .desk-record[aria-selected=true] .record-open svg{color:var(--pine)}
+.study .desk-records .desk-record[data-down]{background:color-mix(in srgb,var(--pine) 23%,var(--paper));box-shadow:inset 0 0 0 1px #17754826}
+.study .desk-records .desk-record:focus-visible{box-shadow:inset 0 0 0 1.6px var(--pine)}
+.study .desk-records .row-options button{cursor:default}
+.study .desktop-popup{position:fixed;display:flex;flex-direction:column;z-index:300;right:auto;width:196px;outline:none;border-radius:11px;background:var(--pop)}
+.study .desktop-popup button{cursor:default;gap:10px;padding:0 10px;min-height:30px;font-size:13px}
+.study .desktop-popup button:is(:hover,:focus-visible){background:var(--pine);color:var(--paper);outline:none}
+.study .desktop-popup button:active{background:#104531!important;color:white!important}
+.study .desktop-popup button.danger{margin-top:5px}
+.study .desktop-popup button.danger:hover{background:#bd4942;color:white}
+.study .manuscript,.study .manuscript *:not(.resume),.study button,.study a,.desk-tabs button{transition:none!important;animation:none!important;-webkit-user-drag:none;cursor:default}
+.study .manuscript:hover canvas,.study .manuscript:focus-visible canvas{transform:none;box-shadow:0 0 0 1px #2633220b,0 3px 7px #23312412,0 12px 24px #23312418}
+
+.study .manuscript .sheet-mat:after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit}
+.study .manuscript:hover .sheet-mat:after{box-shadow:inset 0 0 0 1.5px #17634860;background:#10573505}
+.study .manuscript:active .sheet-mat:after{box-shadow:inset 0 0 0 2px var(--pine);background:#10573526}
+.study button:not(.manuscript):active,.study a:active,.desk-tabs button:active,.desk-tabs .project-chip button[data-pressed]{background-color:rgba(34,111,80,.20)!important;box-shadow:inset 0 0 0 1px #165b3c20}
+.study button.primary-ink:active{background:#114b37!important}
+.desk-tabs .project-chip{position:relative}
+.desk-tabs .project-chip[data-slot=left]{box-shadow:inset 3px 0 #27835b}
+.desk-tabs .project-chip[data-slot=right]{box-shadow:inset -3px 0 #27835b}
+.desk-tabs .project-chip button+button{cursor:default;border-radius:50%}
+.desk-tabs .project-chip button+button:hover{background:rgba(70,79,73,.14)}
+.desk-tabs .project-chip button+button:active{background:rgba(70,79,73,.26)!important}
+.study .desk-records .record-open span{pointer-events:none}
+.study .study-links button:disabled{opacity:.52}
+.study .study-links button:disabled:hover{background:transparent}
+
+
+.study .desk-records .record-open:hover{background:none}
+.study .desk-records .desk-record:focus:not(:focus-visible){outline:none}
+.study .desk-records .desk-record[data-down] .record-open{color:var(--pine)}
+.study .desk-records .row-options>button:not(:disabled):active{background:color-mix(in srgb,var(--pine) 23%,var(--paper))!important}
+.study .study-links button:disabled{cursor:not-allowed;opacity:.52}
+.study .desktop-popup button{height:32px}
+.desk-tabs .project-chip button:focus-visible{outline:2px solid #408361;outline-offset:-2px}
+.desk-tabs .project-chip button:active{transform:none}

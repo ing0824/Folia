@@ -1,0 +1,254 @@
+/* Modified by the Folia project, 2026-12-31. See CHANGES. */
+/* OpenLeaf local edition • modified 2026-12-30 • see CHANGES */
+/* Adapted from Overleaf, e039ad26, services/web/frontend/stylesheets
+ * Copyright Overleaf contributors. AGPL-3.0. Modified for OpenLeaf 2026-12-30.
+ * See THIRD_PARTY.md and OVERLEAF-LICENSE.txt. */
+
+
+
+:root {
+  --white: #fff;
+  --neutral-05: #fafafb;
+  --neutral-10: #f4f5f6;
+  --neutral-20: #e7e9ee;
+  --neutral-30: #d0d5dd;
+  --neutral-40: #afb5c0;
+  --neutral-50: #8d96a5;
+  --neutral-60: #677283;
+  --neutral-70: #495365;
+  --neutral-80: #2f3a4c;
+  --neutral-85: #252e3c;
+  --neutral-90: #1b222c;
+  --green-10: #eaf6ef;
+  --green-15: #daede2;
+  --green-20: #b8dbc8;
+  --green-30: #86caa5;
+  --green-40: #53b57f;
+  --green-50: #098842;
+  --green-60: #1e6b41;
+  --green-65: #1c623b;
+  --green-70: #195936;
+  --blue-10: #f1f4f9;
+  --blue-20: #c3d0e3;
+  --blue-30: #97b6e5;
+  --blue-40: #6597e0;
+  --blue-50: #366cbf;
+  --blue-60: #28518f;
+  --blue-70: #214475;
+  --red-10: #f9f1f1;
+  --red-20: #f5beba;
+  --red-30: #e59d9a;
+  --red-40: #e36d66;
+  --red-50: #b83a33;
+  --red-60: #942f2a;
+  --red-70: #782722;
+  --yellow-10: #fcf1e3;
+  --yellow-20: #fcc483;
+  --yellow-30: #f7a445;
+  --yellow-40: #de8014;
+  --yellow-50: #8f5514;
+  --yellow-60: #7a4304;
+  --yellow-70: #633a0b;
+  --bg-light-primary: #fff;
+  --bg-light-secondary: #f4f5f6;
+  --bg-light-tertiary: #e7e9ee;
+  --bg-light-disabled: #e7e9ee;
+  --bg-dark-primary: #1b222c;
+  --bg-dark-secondary: #2f3a4c;
+  --bg-dark-tertiary: #495365;
+  --bg-dark-disabled: #495365;
+  --bg-accent-01: #098842;
+  --bg-accent-02: #1e6b41;
+  --bg-accent-03: #eaf6ef;
+  --bg-danger-01: #b83a33;
+  --bg-danger-02: #942f2a;
+  --bg-danger-03: #f9f1f1;
+  --bg-warning-01: #8f5514;
+  --bg-warning-02: #7a4304;
+  --bg-warning-03: #fcf1e3;
+  --bg-info-01: #366cbf;
+  --bg-info-02: #28518f;
+  --bg-info-03: #f1f4f9;
+  --content-primary: #1b222c;
+  --content-secondary: #495365;
+  --content-disabled: #afb5c0;
+  --content-placeholder: #677283;
+  --content-danger: #b83a33;
+  --content-warning: #8f5514;
+  --content-positive: #098842;
+  --content-info: #366cbf;
+  --border-primary: #677283;
+  --border-hover: #495365;
+  --border-disabled: #e7e9ee;
+  --border-active: #366cbf;
+  --border-danger: #b83a33;
+  --border-divider: #e7e9ee;
+  --link-web: #1e6b41;
+  --link-web-hover: #195936;
+  --link-web-visited: #1e6b41;
+  --link-ui: #366cbf;
+  --link-ui-hover: #28518f;
+  --link-ui-visited: #28518f;
+  --content-primary-dark: #fff;
+  --content-secondary-dark: #e7e9ee;
+  --content-disabled-dark: #677283;
+  --content-placeholder-dark: #8d96a5;
+  --content-danger-dark: #e36d66;
+  --content-warning-dark: #de8014;
+  --content-positive-dark: #53b57f;
+  --content-info-dark: #97b6e5;
+  --border-primary-dark: #d0d5dd;
+  --border-hover-dark: #e7e9ee;
+  --border-disabled-dark: #2f3a4c;
+  --border-active-dark: #97b6e5;
+  --border-danger-dark: #e36d66;
+  --border-divider-dark: #2f3a4c;
+  --link-web-dark: #86caa5;
+  --link-web-hover-dark: #53b57f;
+  --link-web-visited-dark: #53b57f;
+  --link-ui-dark: #97b6e5;
+  --link-ui-hover-dark: #6597e0;
+  --link-ui-visited-dark: #6597e0;
+  --spacing-01: 2px;
+  --spacing-02: 4px;
+  --spacing-03: 6px;
+  --spacing-04: 8px;
+  --spacing-05: 12px;
+  --spacing-06: 16px;
+  --spacing-07: 20px;
+  --spacing-08: 24px;
+  --spacing-09: 32px;
+  --spacing-10: 40px;
+  --spacing-11: 48px;
+  --spacing-12: 56px;
+  --spacing-13: 64px;
+  --spacing-14: 72px;
+  --spacing-15: 80px;
+  --spacing-16: 96px;
+  --border-radius-base: 4px;
+  --border-radius-medium: 8px;
+  --border-radius-large: 16px;
+  --border-radius-full: 9999px;
+  --font-sans: 'Helvetica Neue', sans-serif;
+  --font-size-01: 0.75rem; 
+  --font-size-02: 0.875rem; 
+  --font-size-03: 1rem; 
+  --font-size-04: 1.125rem; 
+  --font-size-05: 1.25rem; 
+  --font-size-06: 1.5rem; 
+  --font-size-07: 1.875rem; 
+  --font-size-08: 2.25rem; 
+  --font-size-09: 3rem; 
+  --font-size-10: 3.25rem; 
+  --font-size-11: 3.75rem; 
+  --font-size-12: 4.5rem; 
+  --font-size-13: 6em; 
+  --line-height-01: 1rem; 
+  --line-height-02: 1.25rem; 
+  --line-height-03: 1.5rem; 
+  --line-height-04: 1.75rem; 
+  --line-height-05: 2rem; 
+  --line-height-06: 2.5rem; 
+  --line-height-07: 3rem; 
+  --line-height-08: 4rem; 
+  --line-height-09: 4.25rem; 
+  --line-height-10: 5rem; 
+  --line-height-11: 6rem; 
+  --line-height-12: 8rem; 
+}
+.ide-rail {
+  height: 100%;
+  padding: var(--spacing-02);
+  background: var(--ide-rail-background);
+  border-right: 1px solid var(--ide-rail-border-colour);
+  width: 40px;
+}
+.ide-settings-tab-content {
+  max-height: 75%;
+  height: 500px;
+  width: 100%;
+  padding: 0 var(--spacing-04);
+  overflow: auto;
+}
+html.light{
+ --chrome:244 245 246;--surface:255 255 255;--panel:255 255 255;--well:231 233 238;--rail:255 255 255;--ink:27 34 44;--muted:73 83 101;--accent:9 136 66;--accent-hi:30 107 65;--line:231 233 238;--sel:234 246 239;--good:25 89 54;--ft-tex:47 58 76;
+ --ide-rail-background:var(--white);--ide-rail-border-colour:var(--border-divider);
+}
+html,body,#root{overflow:hidden}
+body,.font-sans,button,input,select{font-family:-apple-system,system-ui,sans-serif}
+:root{--ide-rail-background:var(--neutral-90);--ide-rail-border-colour:var(--neutral-70)}
+button:focus-visible, a:focus-visible,input:focus-visible, select:focus-visible{outline:2px solid var(--blue-30);outline-offset:-2px}
+button:disabled{color:var(--neutral-40);cursor:not-allowed}
+.mi{font:400 20px/1 'Material Symbols Rounded';font-feature-settings:'liga';letter-spacing:normal;text-transform:none;white-space:nowrap;vertical-align:middle}
+.ide-rail button{display:grid;place-items:center;width:32px;height:32px;border-radius:var(--border-radius-base);color:rgb(var(--ink))}
+.ide-rail button:hover,.ol-bar button:not(.bg-accent):hover{background:rgb(var(--chrome))}
+.ide-rail button[aria-pressed=true]{background:var(--green-10);color:var(--green-70)}
+header.ol-top{background:var(--neutral-90);font-size:14px}
+header.ol-top.relative{padding:0 4px;height:40px;gap:12px}
+header.ol-top.relative>div:first-child{gap:12px} header.ol-top.relative nav{gap:4px}
+header.ol-top.relative>div:first-child>a{width:32px;height:32px;justify-content:center}
+html.light header.ol-top.relative{background:white;color:var(--content-primary);border-bottom:1px solid var(--border-divider)}
+.ol-top.relative button[aria-haspopup]{height:32px;color:inherit;font-weight:400;padding:0 8px}
+.ol-top.relative nav button[aria-haspopup] svg{display:none}
+header.ol-top.relative>div>button{padding:6px;color:inherit;border-radius:4px}
+.ol-top.relative button[aria-expanded=true],.ol-top.relative button:hover{background:rgb(var(--chrome))!important;color:rgb(var(--ink))!important}
+.ol-top.relative .ol-name{position:absolute;left:50%;transform:translateX(-50%)}
+.ol-name button[aria-haspopup]{max-width:28vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600!important}
+.ol-layout [role=menu]{left:auto;right:0}
+.ol-top.relative [role=menu]{top:35px}
+[role=menu]{border-radius:6px!important;color:rgb(var(--ink))}
+[role=menu] button{font-weight:400}
+.ol-tree{width:clamp(226px,16vw,320px);min-width:196px;max-width:36vw;resize:horizontal;overflow:auto}
+.ol-tree .file-tree{padding:4px;min-height:0}.ol-tree .file-tree [title="Main document"]{padding:0;font-size:8px;color:var(--green-60)}.ol-tree .file-tree .file-row-active{background:var(--green-10);color:var(--green-70)}.ol-tree .file-tree .file-row-active button{color:var(--green-70)}
+.ol-tree .file-tree button{font-size:14px}
+.ol-tree .file-tree .rounded-lg{border-radius:4px}
+.ol-bar{display:flex;align-items:center;height:32px;padding:0 5px;gap:4px;position:relative;flex-shrink:0;background:rgb(var(--panel));border-bottom:1px solid rgb(var(--line));font-size:14px;z-index:16}
+.ol-bar>button,.ol-bar [aria-label="Editor tools"] button,.ol-pdfcontrols button{display:inline-flex;flex-shrink:0;gap:2px;align-items:center;justify-content:center;min-width:24px;height:24px;padding:2px 4px;border-radius:4px}
+.ol-mode{display:flex;flex-shrink:0;border-radius:12px;background:rgb(var(--well))}
+.ol-mode button{height:24px;padding:0 9px;font-size:13px;font-weight:600;border-radius:12px}
+.ol-mode button[aria-pressed=true],.ol-mode button[aria-pressed=true]:hover{color:white!important;background:var(--green-50)!important}
+.ol-bar button:hover:not(:disabled):not(.bg-accent){background:rgb(var(--well))}
+.ol-pdfbar{background:rgb(var(--chrome));gap:3px}
+.ol-pdfbar .rounded-full{height:24px;margin-left:4px}
+.ol-pdfbar .bg-accent{background:var(--green-50)}
+.ol-pdfbar .bg-accent:hover{background:var(--green-60)}
+.ol-pdfcontrols{display:flex;align-items:center;gap:2px;font-size:12px}
+.ol-pdfcontrols input{width:33px;height:22px;border:1px solid rgb(var(--line));border-radius:4px;background:rgb(var(--surface));text-align:center}
+.ol-pdfcontrols input::-webkit-inner-spin-button{appearance:none}
+.ol-tabs{height:28px;scrollbar-width:thin}
+.ol-tabs>div{font-size:13px}
+.split-handle{width:7px!important;min-width:7px!important;flex:0 0 7px!important;background:rgb(var(--line))!important;position:relative}
+.split-handle:after{content:"";position:absolute;top:49%;left:2px;width:3px;height:18px;background:repeating-linear-gradient(#9da7b7 0 3px, transparent 3px 5px)}
+.split-handle:hover{background:var(--blue-30)!important}
+.cm-editor .cm-content,.cm-editor .cm-gutters{font-family:var(--source-face,'Menlo'),monospace}
+.cm-editor .cm-scroller{line-height:1.5;scrollbar-width:thin}
+.cm-editor .cm-activeLine{background-color:rgb(127 127 127 / 8%)!important}
+.ol-search{padding:12px;width:clamp(240px,20vw,330px);height:100%;background:rgb(var(--panel));overflow:auto;font-size:14px}
+.ol-search input,.ol-settings select,.ol-settings input:not([type=checkbox]),.pdf-query input{background:rgb(var(--surface));border:1px solid rgb(var(--line));border-radius:4px;padding:6px 9px;font-size:14px}
+.ol-search input{width:100%;margin:10px 0}
+.ol-search button{width:100%;display:block;padding:7px 3px;text-align:left;overflow-wrap:anywhere;font-size:12px;border-bottom:1px solid rgb(var(--line))}
+.ol-search button:hover{background:rgb(var(--sel))}
+.ol-settings{display:flex;max-height:calc(100vh - 200px);min-height:300px}
+.ol-settings nav{width:300px;max-width:32%;flex-shrink:0;border-right:1px solid rgb(var(--line));padding:4px}
+.ol-settings nav button{display:flex;align-items:center;gap:8px;padding:10px 12px;width:100%;border-radius:4px;font-size:14px}
+.ol-settings nav button[aria-pressed=true]{background:var(--green-10);color:var(--green-70)}
+.ol-settings nav button:hover{background:rgb(var(--well))}
+.ol-settings section{padding:16px 24px;font-size:14px}
+.ol-settings section h3{font-size:18px;font-weight:600;margin-bottom:14px}
+.ol-settings section label{display:flex;min-height:48px;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid rgb(var(--line));padding:8px 0}
+.ol-settings section select,.ol-settings section input:not([type=checkbox]){width:200px;max-width:58%}
+.ol-settings input[type=checkbox]{accent-color:var(--green-50);width:16px;height:16px}
+.pdf-query{display:flex;align-items:center;gap:7px;padding:6px 10px;border-bottom:1px solid rgb(var(--line));background:rgb(var(--panel));font-size:13px}
+.pdf-query input{flex:1;min-width:40px}
+.pdf-query button{padding:4px}
+.pdf-query button:hover{background:rgb(var(--sel))}
+.ol-pdfbar{container-type:inline-size;overflow:visible}
+@container (max-width:440px){.ol-pdfcontrols .zoom-text,.ol-pdfbar .bg-accent svg:first-child:not(:only-child){display:none}.ol-pdfbar .bg-accent{padding-left:6px;padding-right:6px}.ol-pdfcontrols button{min-width:20px;padding:1px}}
+@container (max-width:335px){.ol-pdfcontrols .more{display:none}}
+@media(max-width:1290px){.ol-top.relative .ol-name{left:56%}.ol-tree{width:214px}.ol-mode button{font-size:12px;padding-inline:6px}}
+@media(max-width:1090px){.ol-name button[aria-haspopup]{max-width:21vw}.ol-top.relative .ol-name{left:60%}.ol-top.relative nav button[aria-haspopup]{padding:0 4px}.ol-tree{width:195px}}
+
+
+.ol-typo{text-decoration:underline wavy #c52745;text-underline-offset:3px;text-decoration-thickness:1px}
+.ol-pdfbar .rounded-full button:disabled{opacity:.65;color:white}
+.ol-top.relative>div>button:hover{color:rgb(var(--ink))}

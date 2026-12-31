@@ -1,0 +1,43 @@
+Folia Local 1.5.1-rc.2 — independent modified version, 2026-12-31
+Based on TexOwl by Ripon Chandra Malo and Matily
+https://github.com/MatilyLabs/TexOwl
+
+Upstream tag v1.0.4, commit fccbd2ee110217ddc8a1458c2548fd850ff4dec0
+https://github.com/MatilyLabs/TexOwl/tree/fccbd2ee110217ddc8a1458c2548fd850ff4dec0
+
+This package is maintained independently. No affiliation or endorsement is implied.
+
+Changes by the Folia project relative to that upstream release
+* Replaced the packaged desktop shell with a Swift/WebKit host, a local Node
+  service and an exclusive macOS directory-rename helper. Added per-launch
+  authentication for HTTP and WebSocket traffic and host/navigation checks.
+* Reworked the local library, recent manuscript thumbnails, keyboard selection,
+  quick search, project and document tabs, folder navigation, local history,
+  guarded moves, local import and named export workflow.
+* Adapted interface styles using AGPL-covered Overleaf design foundations.
+  Removed third-party branding. Used system fonts, Lucide icons, source-only
+  examples and six new minimal templates.
+* Added dependency-aware engine selection, Chinese support for common classes,
+  a local dictionary option, local multisource SyncTeX selection, PDF search,
+  anchored zoom and forward navigation from a source selection.
+* Removed automatic update, remote publication, cloud storage clients, account
+  links, online AI, telemetry entry points and package installation from the UI.
+  No editor from another publisher is required for this build.
+* Added a per-project finite time budget shared by compiler subprocesses,
+  background status polling, timeout guidance, cancellation and retry checks.
+  Updated public dependencies, build tooling, terminal verification, attribution,
+  notices, language guides and the smoke suite.
+
+Changes in 1.5.1-rc.2 relative to rc.1, 2026-12-31
+* Added a native Save command and a shared immediate-save path for the menu,
+  editor and keyboard. A second write waits for its base version. The Main
+  badge identifies the compile root independently of unsaved edits.
+* Introduced original book-and-leaf artwork, vector lettering and a local
+  build step that renders the macOS icon at each supported resolution.
+* Added paired English and Chinese tide examples, updated SyncTeX checks,
+  verified disk persistence, and documented the source build, security
+  boundaries and contributions in both languages.
+* Collect license files from version-matched parent packages for three
+  platform-specific build tools when the platform packages omit them.
+
+See NOTICE, LICENSE, THIRD_PARTY.md and MODIFICATIONS.tsv.

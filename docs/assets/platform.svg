@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 416 28" width="416" height="28" role="img" aria-labelledby="title">
+  <!-- Original Folia badges, 2026-12-31. AGPL-3.0-only. -->
+  <title id="title">macOS on Apple Silicon · TeX Live 2026 tested · AGPL-3.0-only</title>
+  <rect width="151" height="28" rx="6" fill="#113f34"/>
+  <rect x="158" width="143" height="28" rx="6" fill="#dbeee1"/>
+  <rect x="308" width="108" height="28" rx="6" fill="#e9efed"/>
+  <g font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="500" fill="#103f34" text-anchor="middle">
+    <text x="75.5" y="18" fill="#fff">macOS · Apple Silicon</text>
+    <text x="229.5" y="18">TeX Live 2026 tested</text>
+    <text x="362" y="18">AGPL-3.0-only</text>
+  </g>
+</svg>

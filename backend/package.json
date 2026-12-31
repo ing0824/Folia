@@ -1,0 +1,26 @@
+{
+  "_foliaChange": "Modified by the Folia project, 2026-12-31.",
+  "name": "folia-backend",
+  "version": "1.5.1-rc.2",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "archiver": "8.0.0",
+    "better-sqlite3": "13.2.0",
+    "express": "^4.21.0",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^7.2.0",
+    "morgan": "^1.10.0",
+    "multer": "2.1.1",
+    "uuid": "^11.1.1",
+    "ws": "^8.18.0"
+  },
+  "overrides": {
+    "qs": "^6.16.0"
+  },
+  "author": "Ripon Chandra Malo and Matily (https://matily.org)",
+  "private": true
+}

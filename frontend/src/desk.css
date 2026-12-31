@@ -1,0 +1,38 @@
+/* Modified by the Folia project, 2026-12-31. See CHANGES. */
+/* Folia 1.4 · single window, same Folia palette */
+.desk{height:100dvh;display:flex;flex-direction:column;overflow:hidden;color:rgb(var(--ink));background:rgb(var(--surface))}
+.desk-body{display:flex;min-height:0;flex:1}.desk-index,.project-canvases{flex:1;min-width:0;position:relative}.desk-index>main{height:100%!important}
+.project-canvases iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.desk-tabs,.project-strip,.project-chip,.desk-tabs button{display:flex;align-items:center}
+.desk-tabs{background:rgb(var(--well));height:37px;padding:4px 7px 0;gap:4px;flex-shrink:0;border-bottom:1px solid rgb(var(--line));-webkit-user-select:none}
+.desk-tabs button{color:rgb(var(--muted));justify-content:center;min-width:27px;height:26px;border-radius:7px;font-size:13px;gap:7px}
+.desk-tabs>button:hover,.desk-tabs>button[aria-pressed=true],.project-chip:hover{background:rgb(var(--panel));color:rgb(var(--ink))}
+.project-strip{max-width:calc(100% - 120px);height:100%;overflow:auto;scrollbar-width:none;gap:4px}
+.project-chip{max-width:240px;min-width:120px;width:17vw;flex-shrink:0;gap:4px;padding:0 6px 0 11px;height:100%;border-radius:10px 10px 0 0}
+.project-chip.now{background:rgb(var(--surface));box-shadow:0 -1px 5px #12342309}
+.project-chip.now button{color:rgb(var(--ink));font-weight:600}.project-chip.now svg:first-child{color:rgb(var(--accent))}
+.project-chip button:first-child{flex:1;justify-content:flex-start;overflow:hidden}.project-chip span,.project-tree span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.project-chip svg,.project-tree svg{flex-shrink:0}.project-chip button+button{min-width:19px;height:19px}.project-chip button+button:hover{background:rgb(var(--well))}
+.project-tree{position:relative;display:flex;flex-direction:column;gap:3px;min-height:0;overflow:auto;margin-top:8px;padding-top:10px;border-top:1px solid rgb(var(--line))}
+.project-tree button{display:flex;align-items:center;gap:7px;min-width:0;font-size:13px;padding:7px;border-radius:7px;width:100%}.project-tree button:hover{background:rgb(var(--chrome))}
+.project-label,.tree-filter{display:flex;flex-shrink:0;align-items:center;gap:3px}.project-label button:first-child{flex:1}.project-label button:not(:first-child),.tree-filter button{width:auto;padding:5px}
+.project-tree button[aria-expanded=true]>svg{transform:rotate(90deg)}.project-tree button[aria-current=page]{background:rgb(var(--sel));color:rgb(var(--accent));font-weight:600}
+.dir-sub{border-left:1px solid rgb(var(--line));padding-left:8px;margin-left:11px}.tree-scroll{overflow:auto;min-height:0}.tree-filter input{width:100%;min-width:0;background:rgb(var(--chrome));padding:5px;border-radius:6px;font-size:12px}
+.tree-add{border:1px solid rgb(var(--line));background:rgb(var(--panel));padding:4px;border-radius:8px}.desk-navigation{width:clamp(180px,17vw,260px);padding:10px;border-right:1px solid rgb(var(--line));overflow:auto}.desk-navigation .project-tree{border:none;margin:0}
+.desk-error{padding:5px;background:#fff1c9;color:#7b4c12;font-size:13px}
+.folia-home{display:grid;justify-items:center;padding:clamp(14px,5vh,76px) 0 clamp(26px,6vh,94px)}
+.folia-logo{position:relative;display:flex;justify-content:center;align-items:baseline;line-height:1.12;font-size:clamp(62px,6vw,92px);font-family:Georgia,'Times New Roman',serif;letter-spacing:-.072em;color:#155f42;margin:16px 0 26px;padding-right:.1em}
+.folia-logo i{font-style:italic;position:relative;font-weight:400;margin-right:.016em}
+.folia-logo svg{width:1.01em;height:.83em;position:absolute;left:54%;top:-.36em;pointer-events:none}
+html:not(.light) .folia-logo{color:#a3deb1}
+.folia-search{width:min(80%,628px);margin:0;display:flex;align-items:center;gap:12px;background:rgb(var(--surface));color:rgb(var(--muted));padding:0 22px;border-radius:40px;height:52px;box-shadow:0 2px 5px #15283d12,0 6px 22px #14382209;transition:.17s ease}
+.folia-search input{flex:1;min-width:0;outline:none!important;background:transparent;color:rgb(var(--ink));font-size:15px}
+.folia-search:focus-within{box-shadow:0 0 0 2px #32936177,0 6px 24px #1c573720}
+.folia-search:hover{box-shadow:0 2px 6px #153c2221,0 6px 25px #14382214}
+@media(max-height:790px){.folia-home{padding:10px 0 26px}.folia-logo{font-size:60px;margin:18px 0}.folia-search{height:46px}}
+@media(max-width:1100px){.library-left{width:176px}.project-chip{width:19vw}}
+
+.sync-badge{position:absolute;z-index:35;bottom:34px;left:24%;font-size:12px;color:white;background:#154f3be8;padding:5px 12px;box-shadow:0 2px 8px #13241422;border-radius:12px;pointer-events:none}
+.ol-pdfcontrols .zoom-text{height:23px;width:56px;font-size:12px;background:transparent;color:inherit;border:0}
+.edge-jump:not([hidden]){position:fixed;z-index:31;display:grid;place-items:center;width:21px;height:21px;padding:0;transform:translate(-50%,-50%);border:1px solid white;border-radius:50%;color:white;background:#13834b;box-shadow:0 1px 4px #10274644;cursor:pointer}
+.edge-jump:hover{background:#085330}
