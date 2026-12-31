@@ -1,4 +1,5 @@
 // Modified by the Folia project, 2026-12-31. See CHANGES.
+import {FolderOpen as ProjectFolderMenuIcon} from 'lucide-react';
 import FoliaGlyph from '../Common/FoliaGlyph.jsx';
 // Folia 1.4 • 2026-12-30
 /* Folia 1.3 • modified 2026-12-30 • see CHANGES */
@@ -24,7 +25,7 @@ function HeaderMenu({ label, items, open, onToggle, onClose }) {
   return (
     <div className="relative">
       <button
-        onClick={onToggle}
+        data-insert-menu={label==='Insert'?'yes':undefined} onClick={onToggle}
         className={`flex items-center gap-1 rounded px-3 py-1.5 text-sm font-semibold transition-colors ${open ? 'bg-sel text-ink' : 'text-muted hover:bg-sel hover:text-ink'}`}
         aria-haspopup="menu"
         aria-expanded={open}
@@ -117,9 +118,10 @@ export default function Header() {
       { label: 'Download compiled PDF', icon: <FileType size={14} />, onClick: () => downloadFile(`${api.defaults.baseURL}/projects/${id}/pdf?download=1`) },
     ],
     Edit: [action('Undo','undo','⌘Z'),action('Redo','redo','⌘⇧Z'),action('Find and replace','search','⌘F'),action('Search project','searchAll','⌘⇧F'),action('Go to line…','line','Ctrl G'),action('Select all','selectAll','⌘A')],
-    Insert: [action('Section','section'),action('Inline math','math'),action('Symbols…','symbols'),action('Citation','citation'),action('Figure','figure'),action('Table','table'),action('List','list'),action('Link','link')],
+    Insert: [action('Section','section'),action('Equation…','math'),action('Symbols…','symbols'),action('Citation','citation'),action('Image…','figure'),action('Table…','table'),action('List…','list'),action('Link','link')],
     View: [
       action('Editor and PDF','split'),action('Editor only','source'),action('PDF only','pdf'),action('Focus mode','focus','⌘⇧M'),action('Errors and warnings','logs'),action('Version history','history'),
+      {label:'Project folders',shortcut:'⌘⇧P',icon:<ProjectFolderMenuIcon size={14}/>,onClick:()=>window.parent.postMessage({folio:'key',key:'picker'},location.origin)},
       { label: 'Toggle file panel', icon: <Menu size={14} />, onClick: () => dispatchEditorEvent('texowl:toggle-sidebar') },
       { label: 'Find in active file', icon: <FileSearch size={14} />, shortcut: '⌘F', onClick: () => dispatchEditorEvent('texowl:search-editor') },
       { label: 'Word wrap', icon: <WrapText size={14} />, checked: wordWrap, onClick: () => setWordWrap(!wordWrap) },

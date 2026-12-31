@@ -1,4 +1,6 @@
+// Modified by the Folia project, 2026-12-31. See CHANGES.
 import fs from 'fs';
+import {managedAI,isAIPath} from '../config/aiFolder.js';
 import path from 'path';
 import { projectPath } from '../config/paths.js';
 
@@ -67,6 +69,7 @@ export function scanCompletionIndex(root) {
       .sort((left, right) => left.name.localeCompare(right.name));
 
     for (const entry of entries) {
+      if(directory===root&&isAIPath(root,entry.name))continue;
       if (entry.name === '.git' || entry.name === '.DS_Store') continue;
       const absolute = path.join(directory, entry.name);
       const stat = fs.lstatSync(absolute);

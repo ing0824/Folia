@@ -1,3 +1,5 @@
+// Modified by the Folia project, 2026-12-31. See CHANGES.
+import '../../editorStudio.css';
 import React, { useEffect, useState } from 'react';
 import Header from './Header.jsx';
 import useTheme from '../../hooks/useTheme.js';
@@ -13,7 +15,7 @@ export default function AppShell({ children }) {
   }, []);
 
   return (
-    <div className="h-screen w-screen flex flex-col bg-surface text-ink overflow-hidden">
+    <div className="studio-editor h-screen w-screen flex flex-col bg-surface text-ink overflow-hidden">
       {!focusMode && <Header />}
       <main className="flex-1 overflow-hidden flex flex-col relative">
         {children}

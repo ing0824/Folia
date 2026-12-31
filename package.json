@@ -1,7 +1,7 @@
 {
   "_foliaChange": "Modified by the Folia project, 2026-12-31.",
   "name": "folia-local",
-  "version": "1.5.1-rc.3",
+  "version": "1.8.0",
   "private": true,
   "license": "AGPL-3.0-only",
   "type": "module",

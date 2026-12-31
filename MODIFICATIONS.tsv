@@ -16,6 +16,7 @@ backend/package-lock.json	changed	f31c284f4a764492718e1c6b449a8c4e6a1024275aae29
 backend/package.json	changed	799369afd29b7dfc611c397a5fcd14d0d34ed6a64e35793f44cd09c002a7ba8c
 backend/src/app.js	changed	5b21b3a6a27b768497d0cb7d87dacfa34de27097a1655b6946c9199916512aaa
 backend/src/cli/doctor.js	changed	e35f879ef85547979ba6e26e7e5855851a86e042601ddc1157644fe44f05707b
+backend/src/config/aiFolder.js	added	-
 backend/src/config/paths.js	changed	c9a5e840741548b14e2f744c2265fb98bd81cecab71b7463690ecd3b9b7b8486
 backend/src/db/database.js	changed	9534f9df50d258c51fc7bdcb84362216f021bd2b93645334e7c2e4ad4ab787a6
 backend/src/db/migrations/001_initial.sql	unchanged	f0ac0d64b0038746ab7f19ddb2cb2a41e56cf5848baec93b34378385af14f8cd
@@ -26,29 +27,39 @@ backend/src/middleware/errorHandler.js	changed	f37b7f0bfced3016dcb2b0f9063f30cc6
 backend/src/middleware/localAction.js	changed	60a31c9d1463e8ceadb572cd94ec0784cb4d0fe03fe4f673f0d82f87efa2e01b
 backend/src/middleware/rateLimiter.js	unchanged	cb0b82bc78b3e0cf12f0c9c05b16278c2223e55f0a0934f8c22c8f310049a545
 backend/src/middleware/validateProject.js	changed	f09f3af7ca64e1c1bf5e0f23c67934071549992f26b4d1016a3424d9bd604c0c
+backend/src/routes/assistant.js	added	-
+backend/src/routes/attachmentRoutes.js	added	-
 backend/src/routes/compile.js	changed	f1bb895b13cc3d816c1cb1b15d22277814cfedeea1d5be33c104f1d99b9d2f3a
 backend/src/routes/files.js	changed	95a7e3263e403613b393c61881f0285ccaabb84c709e54c02368573d0626310e
 backend/src/routes/history.js	unchanged	9932bd5bf90e707a19c8ea027ad040493cb886f8a6eba9498d8ff6659fcc2934
 backend/src/routes/library.js	added	-
+backend/src/routes/projectChat.js	added	-
 backend/src/routes/projects.js	changed	09bb745b967812a64d3528a641fed85019fb4cf56db3f4577371a2ca040681ad
 backend/src/routes/synctex.js	unchanged	7a2c9c5c3f0de3ee72db9cf73d9df65d861a68773d72ba2241e8edba2cad65ff
 backend/src/routes/templates.js	unchanged	2218571debd2a692d1d3e83a5286d1841e528c51084c2d8ba830addb55a7f3f4
 backend/src/security/filePolicy.js	changed	c677abd1a92c8ebd3f2a6063a0e287ceaca6e36e2699fccaf5b78b1017cfc1f3
 backend/src/security/libraryPolicy.js	added	-
+backend/src/services/attachmentStore.js	added	-
 backend/src/services/autoEngine.js	added	-
 backend/src/services/compiler.js	changed	78dd81cdea434dfd90cb79c14bd48e82ae3faa9e04bd89ea87a8d6ba8200830a
-backend/src/services/completionIndex.js	unchanged	9692ff6d6095f518e87c2e3c294100d2c46d5020e6896e162b9122bd97ad3424
+backend/src/services/completionIndex.js	changed	9692ff6d6095f518e87c2e3c294100d2c46d5020e6896e162b9122bd97ad3424
 backend/src/services/doctor.js	changed	cca1ab68a9c58fe5efb75cf517419410662236417e2667a5698f1a91518f5cd0
 backend/src/services/exportService.js	changed	81b2735a3c12be3dbd7f53e64cbaca0d2290e14b18eb3c0c3777c9a2dde2ccfc
 backend/src/services/fileVersions.js	changed	a1148ca28a191ff842bd446146b08329588d0aff2418ed3212845d8a3ac70b59
 backend/src/services/historyService.js	changed	f09a6661acd86633ab726e981931d27c2e8798722fe463855b955aa78364af9f
 backend/src/services/jobs.js	added	-
+backend/src/services/localSearch.js	added	-
 backend/src/services/moveProject.js	added	-
 backend/src/services/objectStore.js	changed	5f1ab480af65bea5f0b5381511e1cf655ed3180f7cf85ab3e8be8f15e821b9a5
+backend/src/services/officialAI.js	added	-
 backend/src/services/openLeafSpelling.js	added	-
 backend/src/services/openPath.js	changed	e318416cd8abed86881c44e44b8c61c0791a77e848a7d6c2b18d26347aff8cc7
+backend/src/services/projectAccess.js	added	-
+backend/src/services/projectContext.js	added	-
 backend/src/services/projectImport.js	changed	8fab3ef5f0b02f7cd92744c0955d1910ab51fc0d0bba1763974b3231f742272b
 backend/src/services/projectLocation.js	changed	8cfae5db5aed83d6a8bbba0cba566891e5827bb3189df15811bbc7b28c53dded
+backend/src/services/providerPaths.js	added	-
+backend/src/services/providerPolicy.js	added	-
 backend/src/services/storage.js	unchanged	c391e606e994c44eb6f83739af64da2a43128793aae8d77b160501ac73542748
 backend/src/services/syncService.js	changed	d66bc9e0298b5bf16c6af03ca58ca14ba6b679c7ad1ec036d961ec677d1f573f
 backend/src/services/synctex.js	unchanged	c3a051e8ef2719642cd7aa3f54e72ef7d2a0d10702eee8c81176ddc9f65ef5bf
@@ -68,12 +79,15 @@ backend/templates/letter/main.tex	changed	6a12b88e4d0cc0cc29696703a9751a76c067c3
 backend/templates/report/main.tex	changed	a34950aa1dcef889184f3cdbcae5f3b2e62aa5fbffd10d5297f769b95dbb873a
 backend/templates/thesis/main.tex	changed	2f0988157a3e63bb334b9285fe06786c60f8f567a65f505efc05fb0fef10bf5b
 backend/test/history.test.js	changed	47a74dfedbd416842bd4bfa52f84f0cf5f628dfb67e04e26968578536d2c699c
+docs/AI.md	added	-
 docs/BUILD.md	added	-
+docs/assets/assistant.png	original screenshot 2026-12-31	-
 docs/assets/editor-zh.png	original screenshot 2026-12-31	-
 docs/assets/editor.png	original screenshot 2026-12-31	-
 docs/assets/folia.svg	added	-
 docs/assets/library.png	original screenshot 2026-12-31	-
 docs/assets/platform.svg	added	-
+docs/assets/symbols.png	original screenshot 2026-12-31	-
 examples/chinese/main.tex	added	-
 examples/english/main.tex	added	-
 frontend/index.html	changed	420168f51235343ec1fda85591ed2ad661a7ac7d9d3f6326ce206b78e2418061
@@ -92,20 +106,34 @@ frontend/src/components/Common/ErrorBoundary.jsx	changed	0ecfbf819cf76f9acfe7c13
 frontend/src/components/Common/FileIcon.jsx	changed	3964caaf5e45c773bb73cebe20e40b285e819dc96d4156e061e78f22757d6153
 frontend/src/components/Common/FoliaGlyph.jsx	added	-
 frontend/src/components/Common/useEscapeToClose.js	unchanged	e41a66d9c81edeb0cf04c081cd7ac8c5881aa4dd07fd15dbd5308354cbfd0344
+frontend/src/components/Editor/Answer.jsx	added	-
 frontend/src/components/Editor/EditorToolbar.jsx	changed	d5a48264bec7c5e77ae9ebe02d718cdf823e1157b4d90cd4935bfea232535937
+frontend/src/components/Editor/FileAccess.jsx	added	-
+frontend/src/components/Editor/InsertPanel.jsx	added	-
 frontend/src/components/Editor/LatexEditor.jsx	changed	7926215220648b277ffe9044a3e91529559586d1137e8330353699aa133ee4ab
+frontend/src/components/Editor/Message.jsx	added	-
+frontend/src/components/Editor/ProjectFiles.jsx	added	-
+frontend/src/components/Editor/RepairPane.jsx	added	-
+frontend/src/components/Editor/WritingPanel.jsx	added	-
+frontend/src/components/Editor/connection.js	added	-
 frontend/src/components/Editor/extensions/editorTheme.js	changed	4cca32149d85b04c2747b3ecd0acbf53f26af6ba6363ecb6e52983fc4b3eeabd
 frontend/src/components/Editor/extensions/latexAutocomplete.js	unchanged	e2bf4d6b86de37475491e9aeb217fa6aba6b73ef0d2c720bda7af8eab97961e2
 frontend/src/components/Editor/extensions/latexDiagnostics.js	changed	edcd7530da214397a1389bf1f767de9564a2001040239b251dbf0e666dbc3e59
 frontend/src/components/Editor/extensions/latexLanguage.js	changed	9449287a8141784dc437c05efa4d2102220df104f8ed2c36436c0be6b06a8706
+frontend/src/components/Editor/insert.css	added	-
+frontend/src/components/Editor/insertTemplates.js	added	-
+frontend/src/components/Editor/projectChat.css	added	-
+frontend/src/components/Editor/providerMenu.js	added	-
 frontend/src/components/Editor/reading.js	added	-
+frontend/src/components/Editor/repairRules.js	added	-
 frontend/src/components/Editor/sourceSelection.js	added	-
 frontend/src/components/Editor/spelling.js	added	-
 frontend/src/components/Editor/syncTextMatch.js	unchanged	f64c114c4c44f375e7e271140b2122b97ab46e4954c3b6428ab9b773c0c7fa27
+frontend/src/components/Editor/tableSize.js	added	-
 frontend/src/components/Editor/toolbarSnippets.js	unchanged	173a0043f0aa27a90dd61efa4f92db31922cbf8762535cd965d235da1a1f4020
 frontend/src/components/Editor/wordCount.js	unchanged	d59558c1faac844a63d05e9bf718253b3853e22a7e54573689d08b4f6f85e179
 frontend/src/components/History/HistoryPanel.jsx	changed	7505eddfdf317ab36e367bc34b3e982c2b9c7cb76c8d448897bbd8e5cd2aa4a3
-frontend/src/components/Layout/AppShell.jsx	unchanged	e3cbb28c37e9a499449c2e02ddc28f97c150e9760df966e331c062273ba312e2
+frontend/src/components/Layout/AppShell.jsx	changed	e3cbb28c37e9a499449c2e02ddc28f97c150e9760df966e331c062273ba312e2
 frontend/src/components/Layout/DocumentTabs.jsx	added	-
 frontend/src/components/Layout/EditorView.jsx	changed	a024ab7285c759d66e6f6f3c554a36f9ffbe65f2cfd88ba4df37a8adf0a08398
 frontend/src/components/Layout/Header.jsx	changed	a3a95723ca340cdaab6f7405f04d1234bc02ba9cd38c5f4cb27b8bdce3939b1f
@@ -134,6 +162,7 @@ frontend/src/components/Projects/ProjectSettingsModal.jsx	changed	94bd1598b60979
 frontend/src/components/Projects/importNotes.js	changed	5c4d7b5b415f177c7c82cd8ac0d48c640d4acd364c2d9a94f333123d694aa851
 frontend/src/desk.css	added	-
 frontend/src/deskFeel.css	added	-
+frontend/src/editorStudio.css	added	-
 frontend/src/folders.css	added	-
 frontend/src/hooks/useTheme.js	unchanged	616284d534a64fdfe4abda7a61c46540bf3fec9084cd287e71ec7dd189dc2112
 frontend/src/index.css	changed	7ee45900a552e4f3864b64ac9729085604cf29bda8f106d7ccac27884b8194aa
@@ -152,6 +181,7 @@ frontend/src/workspace.css	added	-
 frontend/tailwind.config.js	unchanged	40fe8be401c624d75201d596d3ad9e8d3a50212301cb75008fb5b18c9d695e1d
 frontend/test/cursorStore.test.js	unchanged	224ad0fd5927b5473a04bc5e677284264ad812674176acdda68e97c7305e95d2
 frontend/test/importNotes.test.js	unchanged	5e6dc12de5ead467881c30f1a39e3f918aae9edc910d7d1ce12138d792e0d9d8
+frontend/test/insertions.test.js	added	-
 frontend/test/latexAutocomplete.test.js	unchanged	a9d06fe5a5f8a44efc2c5f5b68da64b29b7219ed0ad1d9e43cf1dfd304cb5593
 frontend/test/latexCommandData.test.js	unchanged	905b1283d7e41db173eb60a6742406878d10121ea7596f844a3967f203cbdd92
 frontend/test/latexDiagnostics.test.js	unchanged	8d12d32b7ec3b02f37c53a553a88179b21094f809f888043d1b9fc068c007cee
@@ -167,6 +197,7 @@ frontend/test/toolbarSnippets.test.js	unchanged	69a64960e2a2283b77fef8b0f37f24b5
 frontend/test/wordCount.test.js	unchanged	5af45610a216935e7f8a71cbfbc9269c25bef7cfbdece389eff4976ff9f828c6
 frontend/vite.config.js	changed	c85a4c354a1d0bfa095eb95fa61610ab811f2c64cf4af3f0552cf82131e90b31
 mac/Info.plist	added	-
+mac/attach.c	added	-
 mac/icon-png/1024.png	original icon export 2026-12-31	-
 mac/icon-png/128.png	original icon export 2026-12-31	-
 mac/icon-png/16.png	original icon export 2026-12-31	-
@@ -177,12 +208,18 @@ mac/icon-png/64.png	original icon export 2026-12-31	-
 mac/icon.swift	added	-
 mac/main.swift	added	-
 mac/move.c	added	-
+mac/pdftext.swift	added	-
+mac/test-policy.mjs	added	-
+mac/test-revision.mjs	added	-
 package.json	changed	0370157c9aa1fcfe1e5ecc47eb22f927fbad42db88e0bf3eadf6131c24793682
 scripts/bootstrap-mac.sh	added	-
 scripts/build-mac.sh	added	-
+scripts/check-assistant.mjs	added	-
 scripts/check.mjs	added	-
+scripts/fixtures/offline-provider.mjs	added	-
 scripts/notices.mjs	added	-
 shared/constants.js	changed	3df73c1301e329b95cf98bcabd8089997a7fdc08219b4ced4bc24efe344acd19
+shared/contextIntent.js	added	-
 shared/latex/arguments.js	unchanged	f2bb29226b9b75b26b49d9adb3511858a0df330f748ec98b67a4f0715154ebca
 shared/latex/commands-base.js	unchanged	4b2518d50af488332de4499d6dcc8f4f0083362c2caab0563600cade09fb6946
 shared/latex/commands-math.js	unchanged	df20721993a4351efaec34a664f5d7d759de86f43a9ab2484d64a39ccd544de1
@@ -193,3 +230,4 @@ shared/latex/define.js	unchanged	c153066212a8c723f93c03dd90e657c7d16c3323ffea402
 shared/latex/environments.js	unchanged	8d4d9573b64cd9684315ae66bb681782ac0fa2b776c2e6bbde7f3c9611757e7e
 shared/latex/packages.js	unchanged	e850433481a84f18637bdf1f7bfceb224cf35a349786e8332d879beb690cc7a5
 shared/latexCommands.js	unchanged	11117b72a68f7752376f97927256705a7714cd820f2f48c8c2bdf71ae44b17f7
+shared/safeRepair.js	added	-

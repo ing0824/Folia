@@ -1,0 +1,111 @@
+/* Modified by the Folia project, 2026-12-31. See CHANGES. */
+.folio-ai .project-chat-scope{flex:none;border-bottom:1px solid rgb(var(--line));padding:4px 10px;background:rgb(var(--surface));min-width:0}
+.folio-ai .scope-actions,.folio-ai .scope-tools,.folio-ai .scope-meter,.folio-ai .answer-code>div{display:flex;align-items:center;gap:5px}
+.folio-ai .scope-actions button:first-child{flex:1;min-width:0;text-align:left;justify-content:start;gap:9px}
+.scope-actions button>span{display:grid;flex:1;min-width:0}
+.scope-actions span>*{overflow:hidden;text-overflow:ellipsis}
+.folio-ai .scope-actions b{font-weight:550;font-size:13px}
+.folio-ai .scope-actions svg:first-child,.folio-ai .scope-meter button,.folio-ai .scope-tools button,.folio-ai .chat-empty .example-start{color:var(--pine,#13724e)}
+.folio-ai .scope-index{overflow:auto;max-height:min(32vh,280px);font-size:12px;padding:5px}
+.folio-ai .scope-index small{display:block;font-size:11px;overflow-wrap:anywhere;line-height:1.55}
+.scope-index label{display:flex;gap:6px;align-items:center;padding:6px 4px;cursor:pointer;border-radius:6px}
+.scope-index label:hover{background:rgb(var(--well))}.scope-index label>span{min-width:0;flex:1;overflow-wrap:anywhere}
+.scope-index label small{max-width:88px;text-align:right}
+.scope-index label.omitted{opacity:.7}.scope-index small.over{color:#c63d2c}
+.scope-index input,.scope-meter input{accent-color:#178357}
+.scope-tools b{flex:1}.scope-meter{justify-content:space-between;margin:1px 0}
+.folio-ai .scope-meter button{padding:4px;gap:5px;font-size:11.5px;font-weight:500}
+.scope-meter label{font-size:11px;display:flex;gap:5px;align-items:center}
+.folio-ai .chat-empty .example-start{margin:6px auto 2px;border:1px solid rgb(var(--line));padding:7px 12px;border-radius:14px}
+.folio-ai .chat-empty{min-height:128px;gap:8px;text-align:center}
+.folio-ai .ai-messages{min-width:0}
+.folio-ai .answer-body{font-size:13.5px;line-height:1.7;text-align:left;user-select:text;white-space:normal;overflow-wrap:anywhere}
+.folio-ai .answer-body p{font-size:inherit;line-height:inherit;color:inherit;margin:8px 0}
+.folio-ai .answer-body :is(h1,h2,h3,h4,h5,h6){font-size:14px;font-weight:600;letter-spacing:.01em;margin:15px 0 5px}
+.folio-ai .answer-body :is(h1,h2){font-size:16px}
+.folio-ai .answer-body :is(ul,ol){list-style:disc outside;padding-left:19px;margin:7px 0}
+.folio-ai .answer-body ol{list-style:decimal outside}
+.folio-ai .answer-body li{margin:4px 0}
+.folio-ai .answer-body li::marker{color:var(--pine)}
+.folio-ai .answer-body :not(pre)>code{background:rgb(var(--well));border-radius:4px;font-size:.9em;padding:2px 4px}
+.folio-ai .answer-body .math-block{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:10px 2px;margin:10px 0;font-size:1.25em;text-align:center}
+.answer-body .math-run{font-size:1.12em}
+.answer-body math{font-family:'STIX Two Math','STIXGeneral','Cambria Math',math}
+.folio-ai .answer-body .answer-code{border-radius:10px;background:rgb(var(--panel));border:1px solid rgb(var(--line));overflow:hidden;margin:12px 0}
+.folio-ai .answer-code>div{padding:3px 8px 3px 12px;justify-content:space-between;color:rgb(var(--muted));font-size:11px;border-bottom:1px solid rgb(var(--line))}
+.folio-ai .answer-code pre{white-space:pre;overflow:auto;margin:0;border-radius:0;max-height:220px}
+.folio-ai .answer-body .copy-raw{font-size:11px;gap:5px;color:rgb(var(--muted))}
+.folio-ai .review-raw pre{max-height:38vh;overflow:auto;user-select:text}
+.folio-ai .review-raw .ai-actions{gap:2px}
+.folio-ai .review-raw button.ol-action{padding:7px 9px}
+.folio-ai .answer-body blockquote{border-left:2px solid rgb(var(--line));padding-left:8px}
+.folio-ai .answer-body .bad-math{white-space:pre-wrap}
+@media(max-height:700px){.folio-ai .scope-index{max-height:24vh}.folio-ai .chat-empty{min-height:100px}}
+
+.folio-ai .question-row{display:flex;flex-direction:column;align-items:flex-end;gap:3px;margin:4px 0 10px}
+.folio-ai .question-text{border-radius:15px 15px 3px 15px;background:rgb(var(--sel));color:rgb(var(--ink));white-space:pre-wrap;user-select:text;overflow-wrap:anywhere;padding:10px 14px;max-width:94%;font:400 13.5px/1.65 -apple-system,BlinkMacSystemFont,sans-serif}
+.folio-ai .question-row button{padding:4px 6px;font-size:11px;color:rgb(var(--muted))}
+.folio-ai .confirmation{padding:12px;border:1px solid rgb(var(--line));border-radius:14px;background:rgb(var(--panel));margin:8px 0}
+.folio-ai .context-line,.folio-ai .searchable-file{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.folio-ai .context-line small{margin-left:auto}
+.folio-ai .context-line svg,.folio-ai .scope-tools b,.folio-ai .saved-open,.folio-ai .preview-label{color:var(--pine)}
+.folio-ai .confirmation button[aria-expanded]{width:100%;justify-content:flex-start;font-size:12px;text-align:left;white-space:normal;padding:9px 0}
+.folio-ai .confirmation [aria-expanded=true] svg{transform:rotate(-180deg)}
+.folio-ai .confirmation .exact-preview span,.folio-ai .saved-files button small{font-size:11px;color:rgb(var(--muted));margin-left:auto}
+.folio-ai .confirmation .ai-actions{margin-top:10px;padding-top:9px;border-top:1px solid rgb(var(--line))}
+.folio-ai .match-trace{padding-left:8px;border-left:2px solid rgb(var(--line));max-height:170px;overflow:auto}
+.folio-ai .match-trace b,.folio-ai .match-trace small{display:block;font-size:12px}
+.folio-ai .match-trace b{font-weight:500}.folio-ai .match-trace>div{padding:3px}
+.folio-ai .match-trace summary{padding:5px 2px}
+.folio-ai .searchable-file{font-size:12px;padding:4px;overflow-wrap:anywhere}
+.folio-ai .searchable-file span{flex:1;min-width:0}
+.folio-ai .searchable-file small{max-width:92px;text-align:right}
+.folio-ai .scope-index .scope-tools{margin-bottom:7px}
+.folio-ai .attachment-list{max-height:108px;overflow:auto;margin:0 2px 6px}
+.folio-ai .attachment-list button{background:rgb(var(--surface));width:100%;margin:2px 0;padding:5px 8px}
+.folio-ai .attachment-list button span{flex:1;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.folio-ai .attachment-list button small{font-size:11px}
+.studio-editor .folio-ai .compose-row .saved-open{gap:4px;margin:0 5px}
+.studio-editor .folio-ai .composer .compose-row select{flex:1;min-width:66px;border:none;background:transparent;padding:4px;max-width:135px}
+.studio-editor .folio-ai .saved-files button small{padding:1px}
+.studio-editor .folio-ai .saved-files button span{flex:1}
+.studio-editor .folio-ai .chat-empty button.example-start{margin:2px auto;padding:5px 12px}
+.folio-ai .save-reply{font-size:11px;color:var(--pine)}
+.folio-ai .chat-turn .answer-body>.copy-raw{margin-top:4px}
+.folio-ai .review-raw pre.outgoing-source{max-height:29vh}
+.folio-ai .preview-label{font-weight:500}
+.folio-ai .ai-status{overflow-wrap:anywhere}
+
+
+.folio-ai .ai-messages{overflow-anchor:none}
+.folio-ai .question-row button{min-height:23px}
+.folio-ai .chat-turn{position:relative}
+.folio-ai .confirmation button.exact-preview span{white-space:nowrap}
+
+.studio-editor .folio-ai .composer .compose-row{gap:2px;min-width:0}
+.studio-editor .folio-ai .composer .compose-row .compose-model{min-width:26px;max-width:none;flex:1 1 auto}
+.studio-editor .folio-ai .composer .compose-row .compose-model span{min-width:0;text-overflow:ellipsis;overflow:hidden}
+.studio-editor .folio-ai .composer .compose-row select{width:64px!important;min-width:56px;max-width:76px;flex:0 0 62px!important}
+.studio-editor .folio-ai .compose-row .saved-open{margin:0;gap:2px;font-size:11px}
+.studio-editor .folio-ai .chat-empty small{line-height:1.65;max-width:235px}
+.folio-ai .scope-meter{display:flex;justify-content:space-between;align-items:center}
+.studio-editor .folio-ai .scope-meter button{padding:2px 5px}
+.studio-editor .folio-ai .grant-link{display:flex;align-items:center;gap:8px;justify-content:flex-start;padding:7px 14px;margin:2px 4px;font-weight:500;color:var(--pine);white-space:normal}
+.folio-ai .grant-link span{flex:1;text-align:left}
+.folio-ai .file-access{position:absolute;inset:44px 8px auto;z-index:55;max-height:calc(100% - 54px);overflow:auto;padding:16px;background:var(--pop,rgb(var(--surface)));border:1px solid rgb(var(--line));border-radius:16px;box-shadow:0 8px 30px #122a1d25;outline:none}
+.folio-ai .grant-title{display:flex;gap:8px;align-items:center;font-weight:600;color:var(--pine);font-size:14px;margin-bottom:12px}
+.folio-ai .file-access strong,.folio-ai .file-access small,.folio-ai .used-sources small{display:block;overflow-wrap:anywhere;line-height:1.6}
+.folio-ai .file-access small,.folio-ai .used-sources small{font-size:11.5px;color:rgb(var(--muted));padding-top:6px}
+.folio-ai .file-access p{font-size:12.5px;line-height:1.68;margin:8px 0 12px;color:rgb(var(--ink))}
+.studio-editor .folio-ai .file-access button{justify-content:flex-start;width:100%;border:1px solid rgb(var(--line));padding:9px 10px;margin:6px 0;border-radius:9px;color:rgb(var(--ink));white-space:normal;text-align:left}
+.folio-ai .file-access button svg{color:var(--pine)}
+.studio-editor .folio-ai .file-access button:focus-visible,.studio-editor .folio-ai .grant-link:focus-visible{outline:2px solid var(--pine)}
+.folio-ai .file-access input[type=search]{width:100%;font-size:13px;background:rgb(var(--panel));border:1px solid rgb(var(--line));padding:6px 8px;border-radius:7px;color:inherit}
+.folio-ai .file-access .grant-files{max-height:24vh;overflow:auto;margin:8px 0}
+.folio-ai .grant-files label{display:flex;gap:8px;align-items:center;padding:5px 4px;overflow-wrap:anywhere;font-size:12px;cursor:pointer}
+.folio-ai .grant-files label:hover{background:rgb(var(--well))}
+.folio-ai .grant-files input{accent-color:#167350;flex-shrink:0}
+.folio-ai .used-sources{margin:8px 0}
+.folio-ai .cancel-turn svg{fill:currentColor}
+.folio-ai .chat-turn.streaming{min-height:0;padding-bottom:0}
+.studio-editor .folio-ai .compose-row .send-circle{flex:0 0 28px;width:28px;height:28px}

@@ -8,7 +8,7 @@ if [[ $(uname -s) != Darwin || $(uname -m) != arm64 ]]; then
   exit 1
 fi
 export PATH="/Library/TeX/texbin:$PATH"
-for tool in curl tar shasum swiftc clang git python3 zip iconutil latexmk pdflatex xelatex lualatex synctex; do
+for tool in curl tar shasum swiftc clang git python3 zip unzip iconutil latexmk pdflatex xelatex lualatex synctex; do
   command -v "$tool" >/dev/null || { echo "Missing $tool. See docs/BUILD.md." >&2; exit 1; }
 done
 for package in geometry.sty booktabs.sty xcolor.sty ctexart.cls; do
@@ -30,6 +30,7 @@ export PATH="$temp/$name/bin:$PATH"
 bash scripts/build-mac.sh
 app="$(cat build/last-path.txt)"
 node scripts/check.mjs "$app"
+node scripts/check-assistant.mjs "$app"
 echo "Ready. Run this from the source root to open your build:"
 echo 'open "$(cat build/last-path.txt)"'
 

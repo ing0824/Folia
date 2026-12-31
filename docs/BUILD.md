@@ -2,13 +2,13 @@
 
 [English](../README.md) · [简体中文](../README.zh-CN.md)
 
-Folia project · 2026-12-31 · 1.5.1-rc.3
+Folia project · 2026-12-31 · 1.8.0
 
 ## Requirements · 构建条件
 
 | Component | What the build uses |
 | --- | --- |
-| Apple Silicon Mac | Native arm64 Terminal, Xcode Command Line Tools, Swift, Clang, Python 3 and Git |
+| Apple Silicon Mac | Native arm64 Terminal, Xcode Command Line Tools, Swift, Clang, Python 3, Git, zip and unzip |
 | [Node.js](https://nodejs.org/dist/v22.22.0/) | Official 22.22.0 Darwin arm64 archive, including npm, headers and LICENSE |
 | [MacTeX](https://tug.org/mactex/) | TeX Live, latexmk, SyncTeX, pdfLaTeX, XeLaTeX and LuaLaTeX |
 | Examples | geometry, booktabs, xcolor, ctex and Fandol |
@@ -19,9 +19,9 @@ TeX Live 2026 was tested. If you already have a working TeX distribution, keep i
 
 ## Build · 构建
 
-Download the repository source and start in the folder containing `scripts/bootstrap-mac.sh`. The script downloads the official Node archive, checks its SHA-256 against the [published checksum](https://nodejs.org/dist/v22.22.0/SHASUMS256.txt), installs locked packages, compiles the app and runs the sample suite. The temporary Node toolchain is removed on exit. The runtime inside the built application stays in place.
+Download the repository source and start in the folder containing `scripts/bootstrap-mac.sh`. The script downloads the official Node archive, checks its SHA-256 against the [published checksum](https://nodejs.org/dist/v22.22.0/SHASUMS256.txt), installs locked packages, compiles the app and runs the sample and offline permission checks. The temporary Node toolchain is removed on exit. The runtime inside the built application stays in place.
 
-请在解压后的源码根目录执行。脚本会核对 Node 归档，按锁文件获取依赖，编译 SQLite，生成本地图标和应用，最后在独立测试库中实际编译中英文样例。退出时仅清理脚本创建的临时工具链。应用保留在当前源码目录下的 build 文件夹内。
+请在解压后的源码根目录执行。脚本会核对 Node 归档，按锁文件获取依赖，编译 SQLite，生成本地图标和应用，最后在独立测试库中实际编译中英文样例。退出时仅清理脚本创建的临时工具链。应用保留在当前源码目录下的 build 文件夹内。构建不需要 AI 客户端或订阅。
 
 ```sh
 bash scripts/bootstrap-mac.sh
@@ -38,6 +38,7 @@ To skip the Node download, set `FOLIA_NODE_ARCHIVE` to the absolute path of the 
 bash scripts/build-mac.sh
 app="$(cat build/last-path.txt)"
 node scripts/check.mjs "$app"
+node scripts/check-assistant.mjs "$app"
 open "$app"
 ```
 
@@ -58,6 +59,10 @@ codesign --verify --deep --strict --verbose "$app"
 The optional long check uses a synthetic LuaLaTeX job with a 123-second pause and a five-minute budget. The check uses a new temporary library on port 20953. Its last line tells you where the files were kept. Do not run two checks simultaneously.
 
 可选长测试使用带 123 秒等待的 LuaLaTeX 示例，编译时限为 5 分钟。测试使用独立临时库，结束时会打印保留位置。不要同时启动两次检查。
+
+The offline assistant check creates its own synthetic library and replaces the provider module in a separate temporary service copy before starting it. This test needs no provider executable, account or network access. To use the optional real connectors later, review [AI setup and data handling](AI.md). The production build includes a local PDFKit text helper and an exclusive file-creation helper.
+
+离线助手检查在临时副本中替换服务商模块，使用随机生成的样稿，既不连接账号也不调用真实模型。正式应用保留真实的可选接口，设置和限制见[助手说明](AI.md)。
 
 ## Troubleshooting · 排查问题
 

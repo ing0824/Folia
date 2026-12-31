@@ -4,7 +4,7 @@ import FolderTree,{saveFolder,readFolder} from './FolderTree.jsx';
 // Folia 1.4 • 2026-12-30. Each tab owns an independent same-origin editor document.
 import React,{useEffect,useRef,useState} from 'react';
 import {useLocation,useNavigate} from 'react-router-dom';
-import {Plus,X,PanelLeft,House,Folder,ChevronRight,ArrowDownAZ,Search,Filter,FilePlus2,FolderOpen,FolderInput,Archive} from 'lucide-react';
+import {Plus,X,House,Folder,ChevronRight,ArrowDownAZ,Search,Filter,FilePlus2,FolderOpen,FolderInput,Archive} from 'lucide-react';
 import api from './services/api.js';
 import './desk.css';
 
@@ -206,10 +206,9 @@ export function Desk({children}){
  const moves=usePaperMove({frames,refresh,selectFolder,warn});
  const ui={moves,items,go,current,start,refresh,documents,folder,selectFolder,visit,directories:tree.folders,partial:tree.partial};
  return <ProjectsContext.Provider value={ui}>
-  <div className="desk">
+  <div className={current?"desk in-workspace":"desk"}>
    <nav className="desk-tabs" aria-label="Open projects">
     <button title="Projects" onClick={()=>go('/app/projects')} aria-pressed={!current}><House size={16}/></button>
-    {current&&<button title="Project folders" aria-pressed={drawer} onClick={()=>show(!drawer)}><PanelLeft size={16}/></button>}
     <div className="project-strip">{tabs.map(id=>{
       const p=items.find(p=>p.id===id);if(!p)return null;
       return <div className={'project-chip '+(id===current?'now':'')} key={id} data-pid={id}>

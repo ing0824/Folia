@@ -86,7 +86,12 @@ export default function MainLayout(){
   return <main className="study">
     <style>{libraryStyle}</style>
     <aside className="study-side">
-      <div className="pen-brand" aria-label="Folia"><img src="/folia.svg" width="32" height="32" alt=""/><span>Folia</span></div>
+      <div className="pen-brand" aria-label="Folia">
+       <svg viewBox="0 0 32 36" width="27" height="32" fill="currentColor" aria-hidden="true">
+         <path d="M4.5 26.9C3.1 20.6 5 13.5 11.3 9.8 16.7 6.6 23.8 6 29 1.8c-.8 7.5-1.7 13.1-5.5 17.8l-6.8 1.6 4.4 1.3c-3 2.8-7.3 4.6-13.1 4.8 4.6-7.7 9.8-12.9 15.3-17.5C15.6 14 9.4 19.9 4.5 26.9Z"/>
+         <path d="M2.2 34.2 5 27.4c3-4.9 8.1-10 12.3-12.5C10 21.5 7 27.1 5.8 31.2Z"/>
+       </svg><span>Folia</span>
+      </div>
       <button className="primary-ink" onClick={openCreate}><Plus size={17}/>New project<kbd>⌘ T</kbd></button>
       <div className="study-links">
         <Link {...desk.moves.target('')} to="/app/projects" onClick={()=>{exitSearch();desk.selectFolder('')}} aria-current={!folder&&/projects|dashboard/.test(location.pathname)?'page':undefined}><BookOpen/>Library</Link>
@@ -102,7 +107,16 @@ export default function MainLayout(){
     <section className="study-scroll">
       <div className="study-body">
       {!location.pathname.includes('about')&&<div className="folia-home">
-        <div className="folia-logo" aria-label="Folia">Folia</div>
+        <div className="folia-logo" aria-label="Folia">Fol<i>ı</i>a
+          <svg viewBox="0 0 112 90" aria-hidden="true">
+            <path d="M41 76C46 53 51 43 69 32" fill="none" stroke="#236a44" strokeWidth="3.5" strokeLinecap="round"/>
+            <path d="M51 50C47 21 81 25 96 7C97 32 82 55 51 50Z" fill="#25804f"/>
+            <path d="M51 50Q77 45 96 7Q77 29 51 50" fill="#5eb86a"/>
+            <path d="M44 65C44 37 21 43 13 25Q8 54 44 65" fill="#84be66"/>
+            <path d="M41 64Q27 54 22 42M50 52Q61 38 78 29" fill="none" stroke="#eaf7c9" strokeWidth="2" strokeLinecap="round"/>
+            <circle cx="28" cy="17" r="3" fill="#d69d38"/><path d="M104 30v12m-6-6h12" stroke="#86be83" strokeWidth="2.6" strokeLinecap="round"/>
+          </svg>
+        </div>
         <div className="search-anchor" ref={quickRoot}>
           <div className="folia-search">
             <Search size={19}/>

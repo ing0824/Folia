@@ -23,14 +23,14 @@ Please remove author names, private paths, account details and unpublished text 
 1. Follow the [build guide](docs/BUILD.md) in a separate checkout. Keep personal documents outside the checkout.
 2. Add a regression case where possible. After installing dependencies, run `npm --prefix frontend test` and `npm --prefix backend test` with the documented Node version.
 3. Rebuild with `bash scripts/build-mac.sh` or repeat the bootstrap. Verify the packaged flow with `app="$(cat build/last-path.txt)"` and `"$app/Contents/MacOS/folia-node" scripts/check.mjs "$app"`.
-4. For editor changes, check keyboard focus, unsaved indicators, file switching and a narrow window. For filesystem changes, test collisions, missing folders and symlinks. Never point tests at an existing library.
+4. Run scripts/check-assistant.mjs with the same bundled node and app argument. Do not run checks against a real account. For editor changes, check keyboard focus, unsaved indicators, file switching and a narrow window. For filesystem changes, test collisions, missing folders and symlinks. Never point tests at an existing library.
 5. Keep the change small. Explain the user-visible effect, how you tested it and what remains unverified.
 
 ## Before submitting
 
 Keep [LICENSE](LICENSE), [NOTICE](NOTICE), the README credits and the About attribution intact. Mark modified files with the change and date. Update [CHANGES](CHANGES) and [MODIFICATIONS.tsv](MODIFICATIONS.tsv). Include attribution and license information for new dependencies, images or examples in [THIRD_PARTY.md](THIRD_PARTY.md). Submit only work you can contribute under these terms.
 
-Do not commit built applications, project libraries, diagnostic dumps, credentials or TeX output. Keep all network use explicit. Avoid adding a background service or a paid CI dependency.
+Do not commit built applications, project libraries, diagnostic dumps, credentials or TeX output. Keep all network use explicit. Do not relax quota, revocation, attachment or workspace boundaries to make a provider appear connected. Avoid adding a background service or a paid CI dependency.
 
 ## 中文提示
 

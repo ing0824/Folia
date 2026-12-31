@@ -1,4 +1,5 @@
 // Modified by the Folia project, 2026-12-31. See CHANGES.
+import {managedAI,isAIPath} from '../config/aiFolder.js';
 /* Folia local edition · modified 2026-12-30 */
 import express from 'express';
 import db from '../db/database.js';
@@ -57,6 +58,7 @@ router.get('/', (req, res) => {
     const result = [];
     
     for (const item of items) {
+      if(dir===projectRoot&&isAIPath(dir,item))continue;
       if (item === '.DS_Store' || item === '.git' || item.endsWith('.texowl-tmp')) continue;
       
       const fullPath = path.join(dir, item);

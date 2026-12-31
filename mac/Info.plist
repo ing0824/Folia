@@ -5,9 +5,9 @@
 <key>CFBundleName</key><string>Folia Local</string>
 <key>CFBundleDisplayName</key><string>Folia Local</string>
 <key>CFBundleIdentifier</key><string>org.folia.localworkbench</string>
-<key>CFBundleVersion</key><string>16</string>
+<key>CFBundleVersion</key><string>17</string>
 <key>CFBundleIconFile</key><string>Folia</string>
-<key>CFBundleShortVersionString</key><string>1.5.1</string>
+<key>CFBundleShortVersionString</key><string>1.8.0</string>
 
 <key>CFBundleExecutable</key><string>FoliaLocal</string>
 <key>CFBundlePackageType</key><string>APPL</string>

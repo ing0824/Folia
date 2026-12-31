@@ -1,4 +1,5 @@
 // Modified by the Folia project, 2026-12-31. See CHANGES.
+import {managedAI,isAIPath} from '../config/aiFolder.js';
 import {reserved} from '../security/libraryPolicy.js';
 import {ZipArchive} from 'archiver';
 import fs from 'fs';
@@ -26,6 +27,7 @@ export function exportFolderName(name) {
 /** Project content only: not Git data, node_modules, build output or links. */
 function exportable(projectDir, relativePath) {
   const parts = relativePath.split(/[\\/]/);
+  if(isAIPath(projectDir,relativePath))return false;
   if (parts.some((part) => reserved(part) || part.endsWith('.texowl-tmp'))) return false;
   if (isIgnoredBuildArtifact(parts[parts.length - 1])) return false;
   try {

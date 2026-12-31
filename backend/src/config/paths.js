@@ -1,4 +1,5 @@
 // Modified by the Folia project, 2026-12-31. See CHANGES.
+import {managedAI,isAIPath} from '../config/aiFolder.js';
 import {visibleProject} from '../security/libraryPolicy.js';
 /* Folia 1.3 • modified 2026-12-30 • see CHANGES */
 import path from 'path';
@@ -106,6 +107,7 @@ export function resolveInProject(projectId, relPath) {
   if (typeof relPath !== 'string') return null;
   if (!namesProjectContent(relPath)) return null;
   const root = projectPath(projectId);
+  if(isAIPath(root,relPath))return null;
   const abs = path.resolve(root, relPath);
   if (abs !== root && !abs.startsWith(root + path.sep)) return null;
   if (!staysInsideAfterLinks(root, abs)) return null;

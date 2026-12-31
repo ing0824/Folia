@@ -4,6 +4,7 @@
 import { spawn } from 'child_process';
 import { createHash } from 'crypto';
 import path from 'path';
+import {isAIPath} from '../config/aiFolder.js';
 import fs from 'fs';
 import { projectPath, buildPath, resolveInProject } from '../config/paths.js';
 import { parseLatexLog } from '../utils/parseLatexLog.js';
@@ -30,6 +31,7 @@ export function mirrorSourceFolders(srcDir, outDir, rel = '', depth = 0) {
   let entries;
   try { entries = fs.readdirSync(path.join(srcDir, rel), { withFileTypes: true }); } catch { return; }
   for (const entry of entries) {
+    if (!rel&&isAIPath(srcDir,entry.name))continue;
     if (!entry.isDirectory() || entry.name.startsWith('.') || entry.name === 'node_modules') continue;
     const child = path.join(rel, entry.name);
     fs.mkdirSync(path.join(outDir, child), { recursive: true });
@@ -92,6 +94,7 @@ function listEpsFiles(root) {
     let entries;
     try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return; }
     for (const entry of entries) {
+      if (!rel&&isAIPath(root,entry.name))continue;
       if (found.length >= MAX_EPS_FILES || entry.name.startsWith('.')) continue;
       const childRel = rel ? `${rel}/${entry.name}` : entry.name;
       if (entry.isDirectory()) walk(path.join(dir, entry.name), childRel);

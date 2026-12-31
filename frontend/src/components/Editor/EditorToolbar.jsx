@@ -14,7 +14,7 @@ const editorActions = [
   { command: 'section', label: 'Insert section', icon: Heading },
   { command: 'bold', label: 'Bold', icon: Bold },
   { command: 'italic', label: 'Italic', icon: Italic },
-  { command: 'math', label: 'Insert inline math', icon: Sigma },
+  { command: 'math', label: 'Equation', icon: Sigma },
   { command: 'link', label: 'Insert link', icon: Link },
   { command: 'citation', label: 'Insert citation', icon: BookOpen },
   { command: 'figure', label: 'Insert figure', icon: ImagePlus },
@@ -183,8 +183,8 @@ export default function EditorToolbar({
   return <div className="ol-bar ol-editorbar">
     <div className="ol-mode">{['Code Editor','Visual'].map((label,i)=><button key={label} title={i?'Visual editing for headings and emphasis. Select a line for LaTeX.':'Edit LaTeX source'} aria-pressed={visual===!!i} onClick={()=>setPref('visual',!!i)}>{label}</button>)}</div>
     <div className="flex flex-1 min-w-0 items-center overflow-x-auto no-scrollbar" aria-label="Editor tools">
-      {editorActions.map(({command,label,icon:Icon})=><button key={command} title={label} aria-label={label} onClick={()=>onEditorCommand(command)}><Icon size={16}/></button>)}
-      <button title="Symbols" onClick={()=>window.dispatchEvent(new CustomEvent('ol:cmd',{detail:'symbols'}))}>Ω</button>
+      {editorActions.map(({command,label,icon:Icon})=><button key={command} title={label} data-insert-tool={['math','table','list','figure'].includes(command)?command:undefined} aria-label={label} onMouseDown={e=>e.preventDefault()} onClick={e=>onEditorCommand(command,e.currentTarget)}><Icon size={16}/></button>)}
+      <button title="Symbols" data-insert-tool="symbols" onMouseDown={e=>e.preventDefault()} onClick={e=>onEditorCommand('symbols',e.currentTarget)}>Ω</button>
     </div>
     {workspaceMode==='source' ? <button className="ol-action" onClick={onCompile}>Recompile</button>:<button title="Jump to this line in the PDF (Ctrl+Alt+J)" onClick={onJumpToPdf} disabled={!onJumpToPdf}><Crosshair size={16}/></button>}
     <button title="Find and replace" onClick={()=>onEditorCommand('search')}><Search size={16}/></button>

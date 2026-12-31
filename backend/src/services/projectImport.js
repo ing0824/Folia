@@ -1,4 +1,5 @@
 // Modified by the Folia project, 2026-12-31. See CHANGES.
+import {managedAI,isAIPath} from '../config/aiFolder.js';
 import {reserved} from '../security/libraryPolicy.js';
 // Folia 1.4 • 2026-12-30
 /* Folia 1.3 • modified 2026-12-30 • see CHANGES */
@@ -368,6 +369,7 @@ export function chooseMainFile(root) {
     let entries = [];
     try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return; }
     for (const entry of entries) {
+      if(dir===root&&isAIPath(root,entry.name))continue;
       if (entry.name.startsWith('.') || entry.name === 'node_modules') continue;
       const relPath = rel ? `${rel}/${entry.name}` : entry.name;
       const abs = path.join(dir, entry.name);

@@ -1,0 +1,140 @@
+/* Modified by the Folia project, 2026-12-31. See CHANGES. */
+/* Folia · editor window only */
+.studio-editor,.desk.in-workspace{
+ --ui:-apple-system,BlinkMacSystemFont,sans-serif;
+ --pine:#97dcb7;--ink:231 237 232;--muted:161 177 167;--well:24 28 26;--surface:31 36 34;
+ --panel:35 41 38;--chrome:39 46 42;--line:61 71 65;--sel:43 69 57;--accent:41 129 95;
+ --tone:#196348;--rail:28 33 31;--pop:#292f2b;--accent-hi:24 108 76;
+ font:14px/1.4 var(--ui)
+}
+html.light :is(.studio-editor,.desk.in-workspace){
+ --pine:#186348;--tone:#196348;--ink:34 42 38;--muted:92 106 97;
+ --well:236 237 232;--surface:255 255 253;--panel:253 252 249;--chrome:246 246 242;
+ --line:225 228 220;--sel:225 235 226;--accent:25 99 72;--accent-hi:16 79 58;--rail:244 244 239;--pop:#fffefa
+}
+.studio-editor :is(button,input,select,textarea),.in-workspace .desk-tabs button{font-family:var(--ui);transition:none}
+.in-workspace .desk-tabs{height:36px;padding:4px 8px 0;background:rgb(var(--rail));border-color:rgb(var(--line))}
+.in-workspace .project-chip.now{box-shadow:none;background:rgb(var(--panel))}
+.in-workspace .project-chip.now svg:first-child{color:var(--pine)}
+.in-workspace .project-chip button+button{border-radius:50%}
+.studio-editor header.ol-top.relative{height:44px;min-height:44px;background:rgb(var(--panel));border-bottom:1px solid rgb(var(--line));color:rgb(var(--ink));padding:0 8px 0 4px}
+.studio-editor header.ol-top.relative>div:first-child{gap:8px}
+.studio-editor header.ol-top.relative nav{gap:0}
+.studio-editor header.ol-top.relative button,.studio-editor .ol-tree .text-sm{font-size:13px}
+.studio-editor header.ol-top.relative button[aria-haspopup]{font-weight:500;height:28px;border-radius:7px}
+.studio-editor :is(button,input,select):focus-visible{outline:2px solid var(--pine);outline-offset:-2px}
+.studio-editor :is(.ol-top,.ol-bar,.folio-ai,.ol-tree,.ide-rail) svg{stroke-width:1.65}
+.studio-editor :is(.ol-top,.ol-bar) [role=menu]{background:var(--pop);border-radius:12px;border:1px solid rgb(var(--line));padding:6px;color:rgb(var(--ink));box-shadow:0 10px 30px #142e221f,0 2px 6px #13271909}
+.studio-editor :is(.ol-top,.ol-bar) [role=menu] button{border-radius:6px;padding:7px 10px;font-size:13px}
+.studio-editor :is(.ol-top,.ol-bar) [role=menu] button:hover{background:rgb(var(--sel))!important;color:var(--pine)}
+.studio-editor .ol-top.relative [role=menu]{top:32px}
+.studio-editor .ide-rail,.studio-editor .ol-tree{background:rgb(var(--rail));border-color:rgb(var(--line))}
+.studio-editor .ide-rail{padding:5px 4px;gap:5px}
+.studio-editor .ide-rail button{border-radius:8px}
+.studio-editor .ide-rail button[aria-pressed=true],.studio-editor .ol-tree .file-tree .file-row-active{color:var(--pine)!important;background:rgb(var(--sel))!important}
+.studio-editor .ol-tree .file-tree .file-row-active button,.studio-editor .ol-tree .file-tree [title="Main document"]{color:var(--pine)}
+.studio-editor .ide-rail .ai-star{stroke:var(--pine);stroke-width:1.75}
+.studio-editor .ol-tree .file-tree{padding:6px}
+.studio-editor .ol-tree .file-tree .rounded-lg{border-radius:6px}
+.studio-editor .ol-tree>div:first-child,.studio-editor .ol-bar,.studio-editor .folio-ai header{height:40px;min-height:40px;background:rgb(var(--panel));color:rgb(var(--ink));border-bottom:1px solid rgb(var(--line));font-size:13px;gap:4px;align-items:center}
+.studio-editor .ol-tree>div:first-child{padding:0 8px 0 12px}
+.studio-editor .ol-tree>div:first-child>button,.studio-editor .folio-ai header b{font-size:13px;font-weight:600}
+.studio-editor .ol-bar{padding:0 6px;container-type:inline-size;white-space:nowrap}
+.studio-editor .ol-mode{padding:2px;border-radius:8px;background:rgb(var(--well))}
+.studio-editor .ol-mode button{height:24px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:500}
+.studio-editor .ol-mode button[aria-pressed=true],.studio-editor .ol-mode button[aria-pressed=true]:hover{background:var(--pop)!important;color:var(--pine)!important;box-shadow:0 1px 3px #14281e24}
+.studio-editor .ol-bar>button,.studio-editor .ol-bar [aria-label="Editor tools"] button,.studio-editor .ol-pdfcontrols button{height:26px;min-width:24px;padding:0 4px;border-radius:6px}
+.studio-editor .ol-bar [aria-label="Editor tools"]{height:28px;align-items:center;flex-wrap:nowrap}
+.studio-editor .ol-pdfbar .rounded-full{height:28px;border-radius:8px;margin:0}
+.studio-editor .ol-pdfbar .rounded-full button{font-size:12px;font-weight:550;padding:0 8px}
+.studio-editor .ol-pdfbar .rounded-full .bg-accent{background:var(--tone)}
+.studio-editor .ol-pdfbar .rounded-full .bg-accent:hover{background:#124f3d}
+.studio-editor .ol-pdfbar .rounded-full button[aria-label="Compile options"]{display:grid;place-items:center;width:24px;padding:0}
+.studio-editor .ol-pdfcontrols input{border-radius:6px}
+.studio-editor .ol-pdfcontrols .zoom-text{font-size:12px;display:block;width:55px}
+.studio-editor .ol-pdfcontrols{white-space:nowrap}
+.studio-editor .doc-tab[data-active-tab]{border:1px solid rgb(var(--line));border-bottom-color:transparent;box-shadow:inset 0 2px var(--pine)}
+.studio-editor .split-handle{background:rgb(var(--line))!important}
+.studio-editor .split-handle:hover{background:var(--pine)!important}
+.studio-editor .folio-ai .ai-resize{background:transparent}
+.studio-editor .folio-ai .ai-resize:hover{background:rgb(var(--sel))}
+.studio-editor .folio-ai header{padding:0 10px 0 14px}
+.studio-editor .folio-ai .ai-resize{z-index:3}
+.studio-editor .folio-ai header button{height:28px;min-width:26px;padding:4px;border-radius:7px}
+.studio-editor .folio-ai .connect-status{display:flex;align-items:center;gap:4px;color:var(--pine);font-weight:550;padding:0 8px;background:rgb(var(--sel))}
+.studio-editor .folio-ai .compose-shell{margin:12px}
+.studio-editor .folio-ai .composer{background:rgb(var(--panel));border:1px solid rgb(var(--line));border-radius:16px;box-shadow:0 2px 6px #1029190a;padding:8px}
+.studio-editor .composer:focus-within{box-shadow:0 0 0 2px #19764e1c;border-color:var(--pine)}
+.studio-editor .folio-ai .composer textarea{background:none!important;font-size:14px;line-height:1.45;border:0;outline:none!important;resize:none;box-shadow:none;margin:0 0 6px;padding:4px 6px}
+.studio-editor .folio-ai .composer .compose-row{gap:2px}
+.studio-editor .folio-ai .compose-row button{padding:4px}
+.studio-editor .folio-ai .compose-row .compose-model{gap:4px;max-width:53%;font-weight:500}
+.studio-editor .folio-ai .compose-row .compose-model svg:first-child,.studio-editor .chat-empty svg{color:var(--pine)}
+.studio-editor .chat-empty b{font-size:14px;font-weight:500}
+.studio-editor .folio-ai .engine-menu{position:absolute;bottom:calc(100% + 8px);left:0;right:0;max-height:min(392px,50vh);overflow:auto;z-index:40;background:var(--pop);border:1px solid rgb(var(--line));border-radius:14px;box-shadow:0 9px 30px #10231924,0 1px 3px #1112;padding:10px}
+.studio-editor .folio-ai .connection-upper{top:46px;left:10px;right:10px;bottom:auto;max-height:calc(100% - 58px)}
+.studio-editor .engine-menu h3{padding:4px 6px;font-size:13px;font-weight:600}
+.studio-editor .engine-menu p,.studio-editor .engine-menu small{display:block;font-size:12px;line-height:1.5;padding:4px 6px;color:rgb(var(--muted));margin:0 0 4px}
+.studio-editor .engine-menu button{display:flex;gap:8px;align-items:center;justify-content:flex-start;width:100%;min-height:34px;text-align:left;padding:6px 8px;font-size:13px}
+.studio-editor .engine-menu button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.studio-editor .engine-menu button[aria-pressed=true],.studio-editor .engine-menu button:hover{background:rgb(var(--sel));color:var(--pine)}
+.studio-editor .engine-menu button svg:last-child:not(:first-child){margin-left:auto}
+.studio-editor .vendor-logo{display:block;width:20px;height:20px;flex:none;object-fit:contain}
+.studio-editor .engine-menu .provider-buttons{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:6px 0 10px}
+.studio-editor .engine-menu .go-connect{color:var(--pine);font-weight:500}
+.studio-editor .engine-menu .check-plan{background:var(--tone);color:white;justify-content:center;margin-top:8px}
+html .studio-editor .folio-ai .engine-menu button.check-plan{color:#fff;background:#196348;opacity:1}
+html .studio-editor .folio-ai .engine-menu button.check-plan:enabled:hover{color:#fff;background:#124d39}
+html .studio-editor .folio-ai .engine-menu button.check-plan:enabled:active{color:#fff;background:#0b3929}
+html .studio-editor .folio-ai .engine-menu button.check-plan:focus-visible{outline:2px solid var(--pine);outline-offset:2px;box-shadow:inset 0 0 0 1px #fff}
+html .studio-editor .folio-ai .engine-menu button.check-plan:disabled{background:#e1e6e2;color:#526359;cursor:wait}
+html:not(.light) .studio-editor .folio-ai .engine-menu button.check-plan:disabled{background:#3a453f;color:#bfcec4}
+.studio-editor .engine-menu .check-plan svg{color:inherit;stroke:currentColor}
+.billing-consent{display:flex;align-items:start;gap:8px;font-size:12px;line-height:1.45;margin:6px}
+.billing-consent input{margin-top:2px;accent-color:var(--tone)}
+.table-size{position:fixed;inset:0;margin:auto;border:0;border-radius:16px;color:rgb(var(--ink));font:14px var(--ui);background:var(--pop);box-shadow:0 20px 70px #06190d30,0 0 0 1px #16221816;width:min(360px,88vw);padding:0}
+.table-size::backdrop{background:#11271d38}
+.table-size form{padding:20px}
+.table-size :is(header,footer,.size-pair){display:flex;align-items:center;gap:10px}
+.table-size header{font-size:16px;font-weight:600;margin-bottom:20px}
+.table-size header svg{color:var(--pine)}
+.table-size header button{margin-left:auto;padding:4px}
+.table-size .size-pair{align-items:end}
+.table-size label{flex:1;min-width:0;font-size:13px;font-weight:500}
+.table-size .size-pair span{padding-bottom:8px;color:rgb(var(--muted))}
+.table-size input{width:100%;display:block;margin-top:6px;background:rgb(var(--surface));color:inherit;border:1px solid rgb(var(--line));border-radius:8px;padding:8px}
+.table-size .grid-check{display:grid;justify-items:center;gap:12px;padding:20px;margin:16px 0;background:rgb(var(--chrome));border-radius:10px}
+.table-size .table-cells{display:grid;gap:1px;width:100%;height:90px;background:var(--pine);border:1px solid var(--pine)}
+.table-size .table-cells span{background:rgb(var(--sel))}
+.table-size output{font-size:13px;color:var(--pine);font-weight:600}
+.table-size footer{justify-content:end}
+.table-size footer button{font-weight:500;padding:8px 14px;border-radius:8px;background:rgb(var(--chrome))}
+.table-size footer .affirm{background:var(--tone);color:white}
+.table-size .affirm:disabled{opacity:.45}
+@container(max-width:445px){
+ .studio-editor .ol-pdfbar .rounded-full button:first-child{font-size:0;gap:0}
+ .studio-editor .ol-pdfbar .rounded-full button:first-child svg{display:block!important}
+ .studio-editor .ol-pdfcontrols button{padding:0 2px;min-width:20px}
+ .studio-editor .ol-pdfbar>button{padding:0 2px;min-width:20px}
+}
+@container(max-width:345px){
+ .studio-editor .ol-pdfcontrols button[title$="page"]{display:none}
+ .studio-editor .ol-pdfcontrols .zoom-text{width:51px}
+}
+@container(max-width:284px){
+ .studio-editor .ol-pdfcontrols input,.studio-editor .ol-pdfcontrols input+span{display:none}
+ .studio-editor .ol-pdfcontrols .zoom-text{display:none}
+}
+
+
+.studio-editor .folio-ai .engine-menu.context-picker{width:min(222px,100%);padding:5px;border-radius:12px;right:auto;bottom:calc(100% + 6px);max-height:min(280px,52vh);overflow:auto}
+.studio-editor .folio-ai .engine-menu.context-picker button{width:100%;display:grid;grid-template-columns:18px minmax(0,1fr) 16px;column-gap:9px;align-items:center;height:33px;min-height:33px;padding:0 10px;border-radius:7px;text-align:left;justify-content:stretch;color:rgb(var(--ink));font-size:13px}
+.studio-editor .folio-ai .engine-menu.context-picker button[aria-checked=true] svg:last-child{color:var(--pine);stroke-width:2}
+.studio-editor .folio-ai .engine-menu.context-picker button span{justify-self:start;min-width:0}
+.studio-editor .folio-ai .engine-menu.context-picker button:hover:not(:disabled),.studio-editor .folio-ai .engine-menu.context-picker button:focus-visible{color:var(--pine);background:rgb(var(--sel));outline:none}
+.studio-editor .folio-ai .engine-menu.context-picker .context-rule{height:1px;margin:5px 9px;background:rgb(var(--line))}
+.studio-editor .folio-ai .compose-row button[aria-expanded=true]{background:rgb(var(--sel));color:var(--pine)}
+
+.studio-editor .folio-ai .engine-menu .diagnostic{display:flex;align-items:center;gap:6px;padding:6px;border-radius:7px;background:rgb(var(--chrome))}
+.diagnostic code{font-size:11px;white-space:normal;user-select:text;overflow-wrap:anywhere}
+.studio-editor .folio-ai .diagnostic button{width:auto;flex:none;padding:4px;font-size:11px;color:var(--pine)}

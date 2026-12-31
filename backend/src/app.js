@@ -3,7 +3,7 @@ import {trackLibraryWork} from './services/moveProject.js';
 // Folia 1.4 • 2026-12-30
 /* Folia 1.3 • modified 2026-12-30 • see CHANGES */
 /* Folia local edition • modified 2026-12-30 • see CHANGES */
-
+import assistantRouter from './routes/assistant.js';
 import library from './routes/library.js';
 import express from 'express';
 import {unknownEnglishWords} from './services/openLeafSpelling.js';
@@ -71,7 +71,7 @@ app.post('/api/spelling',(req,res)=>{
   try {res.json({data:unknownEnglishWords(list)});} catch {res.sendStatus(503);}
 });
 app.use('/api/library',library);
-
+app.use('/api/assistant',assistantRouter);
 app.use('/api/projects', projectsRouter);
 app.use('/api/projects/:id/files', filesRouter);
 app.use('/api/projects/:id/history', historyRouter);

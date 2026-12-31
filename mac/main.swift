@@ -11,6 +11,13 @@ let supplied=arguments.firstIndex(of:"--workspace").flatMap{ $0+1<arguments.coun
 let customRoot=supplied.map{URL(fileURLWithPath:$0,isDirectory:true).standardizedFileURL}
 let profile=customRoot?.appendingPathComponent("State") ?? FileManager.default.urls(for:.applicationSupportDirectory,in:.userDomainMask)[0].appendingPathComponent(libraryID)
 let workspaceRoot=customRoot?.appendingPathComponent("Library") ?? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Documents/Folia Local")
+// Foundation may shorten /private/tmp to /tmp. Give Node the physical path
+// to this already-created workspace so its symlink checks stay strict.
+func physicalPath(_ url: URL) throws -> String {
+    guard let result = realpath(url.path, nil) else { throw CocoaError(.fileReadUnknown) }
+    defer { free(result) }
+    return String(cString: result)
+}
 let port=customRoot == nil ? 20951 : 20952
 let origin = "http://127.0.0.1:\(port)"
 final class LocalHost: NSObject, NSApplicationDelegate, NSWindowDelegate, WKUIDelegate, WKNavigationDelegate, WKScriptMessageHandler {
@@ -135,6 +142,7 @@ final class LocalHost: NSObject, NSApplicationDelegate, NSWindowDelegate, WKUIDe
         let data=profile
         try fm.createDirectory(at:data,withIntermediateDirectories:true,attributes:[.posixPermissions:0o700])
         if customRoot != nil { try fm.createDirectory(at:workspaceRoot,withIntermediateDirectories:true,attributes:[.posixPermissions:0o700]) }
+        let libraryPath = try customRoot == nil ? workspaceRoot.path : physicalPath(workspaceRoot)
         let code = Bundle.main.resourceURL!.appendingPathComponent("app/backend/src/index.js")
         let bin = Bundle.main.executableURL!.deletingLastPathComponent().appendingPathComponent("folia-node")
         backend.executableURL = bin
@@ -144,7 +152,16 @@ final class LocalHost: NSObject, NSApplicationDelegate, NSWindowDelegate, WKUIDe
           "PATH":"/Library/TeX/texbin:/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin:/usr/local/bin",
           "GIT_CONFIG_GLOBAL":"/dev/null","GIT_CONFIG_NOSYSTEM":"1","GIT_TERMINAL_PROMPT":"0",
           "TEXOWL_HISTORY_AUTHOR_NAME":"Folia","TEXOWL_HISTORY_AUTHOR_EMAIL":"history@folia.invalid",
-          "LANG":"en_US.UTF-8","HOST":"127.0.0.1","PORT":String(port),"NODE_ENV":"production","DATA_DIR":data.path,"OPENLEAF_LIBRARY":workspaceRoot.path]
+          "LANG":"en_US.UTF-8","HOST":"127.0.0.1","PORT":String(port),"NODE_ENV":"production","DATA_DIR":data.path,"OPENLEAF_LIBRARY":libraryPath]
+        // Only absolute, deliberately supplied executable paths may override discovery.
+        // No inherited provider keys or endpoint variables reach the local service.
+        if customRoot == nil {
+            for name in ["FOLIA_CODEX_BIN","FOLIA_AGY_BIN"] {
+                if let bin = ProcessInfo.processInfo.environment[name], bin.hasPrefix("/") {
+                    backend.environment?[name] = bin
+                }
+            }
+        }
         backend.standardInput = channel
         backend.standardOutput = output
         backend.standardError = FileHandle.nullDevice

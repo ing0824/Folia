@@ -1,4 +1,5 @@
 // Modified by the Folia project, 2026-12-31. See CHANGES.
+import {managedAI,isAIPath} from '../config/aiFolder.js';
 import {moveProject} from '../services/moveProject.js';
 import {relativeFolder,visibleProject,reserved} from '../security/libraryPolicy.js';
 // Folia 1.4 • 2026-12-30
@@ -289,6 +290,7 @@ router.post('/:id/duplicate', validateProject, async (req, res, next) => {
       filter: (source) => {
         if (source === sourceRoot) return true;
         const name = path.basename(source);
+        if(path.dirname(source)===sourceRoot&&isAIPath(sourceRoot,name))return false;
         if (reserved(name) || name.endsWith('.texowl-tmp')) return false;
         try {
           const stat = fs.lstatSync(source);

@@ -129,7 +129,7 @@
   --border-radius-medium: 8px;
   --border-radius-large: 16px;
   --border-radius-full: 9999px;
-  --font-sans: 'Helvetica Neue', sans-serif;
+  --font-sans: 'Noto Sans', sans-serif;
   --font-size-01: 0.75rem; 
   --font-size-02: 0.875rem; 
   --font-size-03: 1rem; 
@@ -175,7 +175,7 @@ html.light{
  --ide-rail-background:var(--white);--ide-rail-border-colour:var(--border-divider);
 }
 html,body,#root{overflow:hidden}
-body,.font-sans,button,input,select{font-family:-apple-system,system-ui,sans-serif}
+body,.font-sans,button,input,select{font-family:'Noto Sans',sans-serif}
 :root{--ide-rail-background:var(--neutral-90);--ide-rail-border-colour:var(--neutral-70)}
 button:focus-visible, a:focus-visible,input:focus-visible, select:focus-visible{outline:2px solid var(--blue-30);outline-offset:-2px}
 button:disabled{color:var(--neutral-40);cursor:not-allowed}
@@ -220,7 +220,7 @@ header.ol-top.relative>div>button{padding:6px;color:inherit;border-radius:4px}
 .split-handle{width:7px!important;min-width:7px!important;flex:0 0 7px!important;background:rgb(var(--line))!important;position:relative}
 .split-handle:after{content:"";position:absolute;top:49%;left:2px;width:3px;height:18px;background:repeating-linear-gradient(#9da7b7 0 3px, transparent 3px 5px)}
 .split-handle:hover{background:var(--blue-30)!important}
-.cm-editor .cm-content,.cm-editor .cm-gutters{font-family:var(--source-face,'Menlo'),monospace}
+.cm-editor .cm-content,.cm-editor .cm-gutters{font-family:var(--source-face,'DM Mono'),monospace}
 .cm-editor .cm-scroller{line-height:1.5;scrollbar-width:thin}
 .cm-editor .cm-activeLine{background-color:rgb(127 127 127 / 8%)!important}
 .ol-search{padding:12px;width:clamp(240px,20vw,330px);height:100%;background:rgb(var(--panel));overflow:auto;font-size:14px}

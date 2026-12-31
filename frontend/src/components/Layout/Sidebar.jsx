@@ -50,38 +50,16 @@ const validateNewFilePath = (value) => {
   return null;
 };
 
-const readDirectoryEntries = async (directoryEntry) => {
-  const reader = directoryEntry.createReader();
-  const entries = [];
-  for (;;) {
-    const batch = await new Promise((resolve, reject) => reader.readEntries(resolve, reject));
-    if (!batch.length) return entries;
-    entries.push(...batch);
-  }
-};
 
-const walkDroppedEntry = async (entry, prefix = '') => {
-  if (entry.isFile) {
-    const file = await new Promise((resolve, reject) => entry.file(resolve, reject));
-    return [{ file, relativePath: `${prefix}${file.name}` }];
-  }
-  if (!entry.isDirectory) return [];
-  const children = await readDirectoryEntries(entry);
-  const nested = await Promise.all(children.map((child) => walkDroppedEntry(child, `${prefix}${entry.name}/`)));
-  return nested.flat();
-};
-
-const collectDroppedItems = async (dataTransfer) => {
-  const entries = Array.from(dataTransfer.items || [])
-    .filter((item) => item.kind === 'file')
-    .map((item) => item.webkitGetAsEntry?.())
-    .filter(Boolean);
-  if (entries.length) return (await Promise.all(entries.map((entry) => walkDroppedEntry(entry)))).flat();
-  return Array.from(dataTransfer.files || []).map((file) => ({
-    file,
-    relativePath: file.webkitRelativePath || file.name,
-  }));
-};
+const nativeFiles=dt=>!!dt?.files?.length||Array.from(dt?.types||[]).includes('Files');
+export function collectDroppedItems(transfer){
+ const items=Array.from(transfer?.items||[]).filter(i=>i.kind==='file');
+ if(items.some(i=>i.webkitGetAsEntry?.()?.isDirectory))throw Error('Select individual files. Use Upload files → Select folder for a directory.');
+ const chosen=Array.from(transfer.files||[]);
+ const files=chosen.length?chosen:items.map(i=>i.getAsFile()).filter(Boolean);
+ if(!files.length||items.length>files.length)throw Error('The system did not provide all file contents. Try Upload files instead.');
+ return files.map(file=>({file,relativePath:file.name.normalize('NFC')}));
+}
 
 function FileNode({ node, onSelect, activeFile, mainFile, onMove, onMenu, onDropFiles, depth = 0 }) {
   const [isOpen, setIsOpen] = useState(depth === 0);
@@ -91,17 +69,17 @@ function FileNode({ node, onSelect, activeFile, mainFile, onMove, onMenu, onDrop
     return (
       <div
         className={`select-none py-0.5 rounded transition-colors ${isDragOver ? 'bg-accent/15 ring-1 ring-accent' : ''}`}
-        onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); setIsDragOver(true); }}
+        onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); if(nativeFiles(e.dataTransfer))e.dataTransfer.dropEffect='copy';setIsDragOver(true); }}
         onDragLeave={() => setIsDragOver(false)}
         onDrop={(e) => {
           e.preventDefault();
           e.stopPropagation();
           setIsDragOver(false);
-          if (e.dataTransfer.files?.length) {
+          if (nativeFiles(e.dataTransfer)) {
             onDropFiles(node.path, e.dataTransfer);        // OS files/folders into folder
             return;
           }
-          const filePath = e.dataTransfer.getData('text/plain');
+          const filePath = e.dataTransfer.getData('application/x-folia-tree');
           if (filePath) onMove(filePath, node.path);       // internal move
         }}
         onContextMenu={(e) => onMenu(e, node)}
@@ -139,7 +117,7 @@ function FileNode({ node, onSelect, activeFile, mainFile, onMove, onMenu, onDrop
     <div className="py-0.5"
       draggable
       onDragStart={(e) => {
-        e.dataTransfer.setData('text/plain', node.path);
+        e.dataTransfer.setData('application/x-folia-tree', node.path);
         e.dataTransfer.effectAllowed = 'move';
       }}
       onContextMenu={(e) => onMenu(e, node)}
@@ -184,9 +162,10 @@ export default function Sidebar({
   const [treeDragOver, setTreeDragOver] = useState(false);
   const [uploadDialog, setUploadDialog] = useState(null); // { targetFolder }
   const [uploadDropActive, setUploadDropActive] = useState(false);
-  const [browserDropActive, setBrowserDropActive] = useState(false);
+  const exclusiveDrop=useRef(false);
+  const folderInputRef=useRef(null);
   const fileInputRef = useRef(null);
-  const folderInputRef = useRef(null);
+
 
   // Parse LaTeX headings for Table of Contents
   const tocItems = useMemo(() => parseOutline(content), [content]);
@@ -198,6 +177,7 @@ export default function Sidebar({
     api.get(`/projects/${projectId}/files`)
       .then((res) => {
         setTree(res.data.data);
+        window.dispatchEvent(new Event('folia:assets'));
         onProjectFilesChanged?.();
       })
       .catch(err => console.error(err))
@@ -315,19 +295,22 @@ export default function Sidebar({
   }, []);
 
   const handleUploadSelection = useCallback((fileList) => {
+    if(window.frameElement?.getAttribute('aria-hidden')!=='false')return;
     const targetFolder = uploadDialog?.targetFolder || '';
     setUploadDialog(null);
     uploadFiles(targetFolder, fileList);
   }, [uploadDialog, uploadFiles]);
 
   const handleDroppedUpload = useCallback(async (targetFolder, dataTransfer) => {
+    if(exclusiveDrop.current||window.frameElement?.getAttribute('aria-hidden')!=='false')return;
+    exclusiveDrop.current=true;
+    setTreeDragOver(false);
     try {
-      const items = await collectDroppedItems(dataTransfer);
-      if (items.length) await uploadFiles(targetFolder, items);
+      const items=collectDroppedItems(dataTransfer);
+      await uploadFiles(targetFolder,items);
     } catch (error) {
-      console.error(error);
-      await dialog.alert({ title: 'Folder could not be read', message: 'Folia could not read the dropped files or folder.', tone: 'danger' });
-    }
+      await dialog.alert({title:'Files could not be copied',message:error.message||'Try Upload files.',tone:'danger'});
+    } finally {exclusiveDrop.current=false}
   }, [dialog, uploadFiles]);
 
   const handleCreateFile = useCallback(async (prefix = '') => {
@@ -512,32 +495,12 @@ export default function Sidebar({
     };
   }, [projectId, fetchTree, handleCreateFile, handleCreateFolder, pickAndUpload]);
 
-  useEffect(() => {
-    const hasFiles = (event) => Array.from(event.dataTransfer?.types || []).includes('Files');
-    const onDragOver = (event) => {
-      if (!hasFiles(event)) return;
-      event.preventDefault();
-      event.dataTransfer.dropEffect = 'copy';
-      if (!uploadDialog) setBrowserDropActive(true);
-    };
-    const onDragLeave = (event) => {
-      if (!event.relatedTarget) setBrowserDropActive(false);
-    };
-    const onDrop = (event) => {
-      if (!hasFiles(event) || uploadDialog || event.defaultPrevented) return;
-      event.preventDefault();
-      setBrowserDropActive(false);
-      handleDroppedUpload('', event.dataTransfer);
-    };
-    window.addEventListener('dragover', onDragOver);
-    window.addEventListener('dragleave', onDragLeave);
-    window.addEventListener('drop', onDrop);
-    return () => {
-      window.removeEventListener('dragover', onDragOver);
-      window.removeEventListener('dragleave', onDragLeave);
-      window.removeEventListener('drop', onDrop);
-    };
-  }, [handleDroppedUpload, uploadDialog]);
+  useEffect(()=>{
+    const release=()=>setTreeDragOver(false)
+    window.addEventListener('dragend',release,true)
+    window.addEventListener('drop',release,true)
+    return()=>{window.removeEventListener('dragend',release,true);window.removeEventListener('drop',release,true)}
+  },[])
 
   return (
     <div className="ol-tree h-full bg-panel flex flex-col flex-shrink-0 z-10">
@@ -557,19 +520,22 @@ export default function Sidebar({
             </div>
           </div>
           <div
-            tabIndex={-1}
+            data-file-zone="tree" data-dragging={treeDragOver} tabIndex={-1}
             className={`file-tree ${treeOpen?'':'hidden'} group/tree p-2 flex-1 pt-2 overflow-y-auto outline-none transition-colors ${treeDragOver ? 'bg-accent/5 ring-2 ring-inset ring-accent/30' : ''}`}
             onContextMenu={(e) => { if (e.target === e.currentTarget) openMenu(e, null); }}
             onDragOver={(e) => {
-              if (e.dataTransfer.types.includes('Files')) { e.preventDefault(); setTreeDragOver(true); }
+              if (nativeFiles(e.dataTransfer)) { e.preventDefault();e.stopPropagation();e.dataTransfer.dropEffect='copy';setTreeDragOver(true); }
             }}
-            onDragLeave={(e) => { if (e.target === e.currentTarget) setTreeDragOver(false); }}
+            onDragLeave={(e) => { if(!e.currentTarget.contains(e.relatedTarget))setTreeDragOver(false); }}
             onDrop={(e) => {
               setTreeDragOver(false);
-              if (e.dataTransfer.files?.length) {
+              if (nativeFiles(e.dataTransfer)) {
                 e.preventDefault();
                 e.stopPropagation();
                 handleDroppedUpload('', e.dataTransfer);
+              }else{
+                const internal=e.dataTransfer.getData('application/x-folia-tree')
+                if(internal&&internal.includes('/')){e.preventDefault();e.stopPropagation();handleMove(internal,'')}
               }
             }}
           >
@@ -617,18 +583,6 @@ export default function Sidebar({
           )}
         </div>}
 
-      {browserDropActive && !uploadDialog && (
-        <div className="pointer-events-none fixed inset-0 z-[180] flex items-center justify-center bg-well/80 p-8 backdrop-blur-sm">
-          <div className="flex min-h-56 w-full max-w-xl flex-col items-center justify-center rounded-3xl border-2 border-dashed border-accent bg-panel/95 px-8 text-center shadow-2xl">
-            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-accent/15 text-accent">
-              <Upload size={27} />
-            </div>
-            <p className="text-xl font-bold text-ink">Drop files or folders to upload</p>
-            <p className="mt-2 text-sm text-muted">They will be added to the project root.</p>
-          </div>
-        </div>
-      )}
-
       {uploadDialog && (
         <div className="fixed inset-0 z-[210] flex items-center justify-center p-4" role="presentation">
           <div className="absolute inset-0 bg-well/80 backdrop-blur-sm" onClick={() => setUploadDialog(null)} />
@@ -663,7 +617,7 @@ export default function Sidebar({
               </div>
 
               <div
-                className={`mt-6 flex min-h-52 flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 text-center transition-colors ${uploadDropActive ? 'border-accent bg-accent/10' : 'border-line bg-surface hover:border-accent/60'}`}
+                data-file-zone="upload" className={`mt-6 flex min-h-52 flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 text-center transition-colors ${uploadDropActive ? 'border-accent bg-accent/10' : 'border-line bg-surface hover:border-accent/60'}`}
                 onDragOver={(event) => {
                   if (!Array.from(event.dataTransfer.types || []).includes('Files')) return;
                   event.preventDefault();
@@ -684,8 +638,8 @@ export default function Sidebar({
                 }}
               >
                 <Upload size={31} className="text-accent" />
-                <p className="mt-3 text-base font-bold text-ink">Drag and drop files or folders here</p>
-                <p className="mt-1 text-xs text-muted">Folder structure is preserved.</p>
+                <p className="mt-3 text-base font-bold text-ink">Drop selected files here</p>
+                <p className="mt-1 text-xs text-muted">Copies go only to this project. Existing files stay in place.</p>
                 <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
                   <button
                     onClick={() => fileInputRef.current?.click()}

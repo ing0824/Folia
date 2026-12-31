@@ -1,4 +1,5 @@
 // Modified by the Folia project, 2026-12-31. See CHANGES.
+import {managedAI,isAIPath} from '../config/aiFolder.js';
 /* Folia local edition • modified 2026-12-30 • see CHANGES */
 import fs from 'fs';
 import { EventEmitter } from 'events';
@@ -235,6 +236,7 @@ export function scanProjectFolder(root) {
     }
     for (const entry of entries) {
       seen += 1;
+      if (!relative&&isAIPath(root,entry.name))continue;
       if (entry.name === '.git') continue;
       const child = relative ? `${relative}/${entry.name}` : entry.name;
       if (entry.isSymbolicLink()) links.push(child);
@@ -300,7 +302,7 @@ async function recordNestedFiles(projectId, folders) {
 // One file Git cannot read or add (a name Windows reserves, a file another
 // program holds) must not stop the history of all the others.
 async function addAllFiles(projectId, excluded) {
-  const pathspec = ['--', '.', ...excluded.map((item) => `:(exclude,literal)${item}`)];
+  const pathspec = ['--', '.', ...(managedAI(projectPath(projectId))?[':(exclude,icase)AI']:[]), ...excluded.map((item) => `:(exclude,literal)${item}`)];
   try {
     await runGit(projectId, ['add', '--all', ...pathspec]);
   } catch (error) {

@@ -1,9 +1,10 @@
 // Modified by the Folia project, 2026-12-31. See CHANGES.
+import {mathContext,placeholderAfterFraction} from './insertTemplates.js'
 // Folia 1.4 • 2026-12-30
 /* Folia 1.3 • modified 2026-12-30 • see CHANGES */
 import {mapSource} from './sourceSelection.js';
 import {stateKey} from '../Layout/DocumentTabs.jsx';
-import {historyField} from '@codemirror/commands';
+import {historyField,isolateHistory} from '@codemirror/commands';
 /* Folia local edition • modified 2026-12-30 • see CHANGES */
 import {foldGutter,foldKeymap,foldAll,unfoldAll} from '@codemirror/language';
 import {localSpelling} from './spelling.js';
@@ -259,6 +260,27 @@ const LatexEditor = forwardRef(({
       }
       if(docPathRef.current)docPathRef.current=mapPath(docPathRef.current);
     },
+    insertAnchor:()=>{
+      const view=viewRef.current;if(!view)return null;
+      const {doc,selection}=view.state,{from,to,head}=selection.main;
+      return {view,doc,file:docPathRef.current,from,to,head,selected:doc.sliceString(from,to),math:mathContext(doc.sliceString(0,from))}
+    },
+    applyTemplate:(a,kind,text)=>{
+      const v=viewRef.current;
+      if(!v||v!==a?.view||v.state.doc!==a.doc||docPathRef.current!==a.file||v.state.readOnly||window.frameElement?.getAttribute('aria-hidden')==='true')return false;
+      const replace=['list','math'].includes(kind);
+      const from=replace?a.from:a.head,to=replace?a.to:a.head;
+      const block=['table','list'].includes(kind)||text.startsWith('\\begin{figure}')||text.startsWith('\\[');
+      const prefix=block&&from>a.doc.lineAt(from).from?'\n':'';
+      const suffix=block&&to<a.doc.lineAt(to).to?'\n':'';
+      const insert=prefix+text+suffix;
+      const cursor=from+insert.length;
+      let next=kind==='math'?(placeholderAfterFraction(insert,a.selected,from)||{anchor:cursor}):{anchor:cursor}
+      if(kind==='table'){const first=from+insert.indexOf('R1C1');next={anchor:first,head:first+4}}
+      v.dispatch({changes:{from,to,insert},selection:next,annotations:isolateHistory.of('full'),scrollIntoView:true});
+      return true;
+    },
+    focusSource:()=>viewRef.current?.focus(),
     getSelection:()=>{
       const state=viewRef.current?.state;
       if(!state)return null;

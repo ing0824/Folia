@@ -6,7 +6,7 @@ import { persist } from 'zustand/middleware';
 export const useSettingsStore = create(
   persist(
     (set) => ({
-      theme: 'light', visual: false, spell: false, suggest: true, family: 'Menlo',
+      theme: 'light', visual: false, spell: false, suggest: true, family: 'DM Mono',
       setPref: (key,value) => set({[key]:value}),
       fontSize: 14,
       wordWrap: true,

@@ -89,7 +89,7 @@ export default function ProjectSettingsModal({ projectId, project, onClose, onSa
           </>}
           {tab==='Appearance'&&<>
             <label>Overall theme<select value={prefs.theme} onChange={e=>change('theme',e.target.value)}><option value="light">Light</option><option value="dark">Dark</option></select></label>
-            <label>Editor font<select value={prefs.family} onChange={e=>change('family',e.target.value)}>{['Menlo','Monaco','Courier New'].map(v=><option key={v}>{v}</option>)}</select></label>
+            <label>Editor font<select value={prefs.family} onChange={e=>change('family',e.target.value)}>{['DM Mono','Menlo','Monaco'].map(v=><option key={v}>{v}</option>)}</select></label>
             <label>Font size<select value={prefs.fontSize} onChange={e=>change('fontSize',Number(e.target.value))}>{Array.from({length:15},(_,n)=><option key={n} value={n+10}>{n+10}px</option>)}</select></label>
           </>}
         </section>

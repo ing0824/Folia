@@ -1,4 +1,4 @@
-Folia Local 1.5.1-rc.3 — independent modified version, 2026-12-31
+Folia Local 1.8.0 — independent modified version, 2026-12-31
 Based on TexOwl by Ripon Chandra Malo and Matily
 https://github.com/MatilyLabs/TexOwl
 
@@ -27,6 +27,19 @@ Changes by the Folia project relative to that upstream release
   background status polling, timeout guidance, cancellation and retry checks.
   Updated public dependencies, build tooling, terminal verification, attribution,
   notices, language guides and the smoke suite.
+
+Changes in 1.8.0 relative to 1.5.1-rc.3, 2026-12-31
+* Restored the separate feather emblem and botanical search wordmark.
+  Retained the approved macOS book icon, local library and Continue action.
+* Added anchored insertion panels, folder-aware file drops, the View folder
+  switcher and consistent editor controls. Retained the public compile budgets.
+* Added optional Codex and Antigravity client discovery, subscription checks,
+  read-only project grants, local text retrieval and PDFKit extraction.
+* Added draft-preserving chat, cancellation, Markdown, math, material folders,
+  opt-in syntax repair and offline policy tests. No client binary is included.
+* The public app uses a separate identifier, local folders, ports, open fonts,
+  generic provider icons and the standalone source-build pipeline.
+  See docs/AI.md for experimental client and authorization requirements.
 
 Changes in 1.5.1-rc.3 relative to rc.2, 2026-12-31
 * Use the original Folia open book and two-tone leaf quill for the window,

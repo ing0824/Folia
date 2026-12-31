@@ -1,11 +1,14 @@
 // Modified by the Folia project, 2026-12-31. See CHANGES.
 import FoliaGlyph from '../Common/FoliaGlyph.jsx';
 // Folia 1.4 • 2026-12-30
+import InsertPanel from '../Editor/InsertPanel.jsx';
+import WritingPanel from '../Editor/WritingPanel.jsx';
+import {Sparkles} from 'lucide-react';
 /* Folia 1.3 • modified 2026-12-30 • see CHANGES */
 import DocumentTabs,{stateKey,tabsKey,restoreTabs} from './DocumentTabs.jsx';
 /* Folia local edition • modified 2026-12-30 • see CHANGES */
 import ProjectSearch from './ProjectSearch.jsx';
-import SymbolBox from './SymbolBox.jsx';
+
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import SplitPane from './SplitPane.jsx';
@@ -135,6 +138,7 @@ export default function EditorView() {
     window.addEventListener('ol:no-dictionary',unavailable);
     return()=>window.removeEventListener('ol:no-dictionary',unavailable);
   },[dialog]);
+  const [assistantOpen,toggleAssistant]=useState(false);
   const [engine,setEngine]=useState('');
   const [syncNotice,setSyncNotice]=useState('');
   const syncEpoch=useRef(0), syncTimer=useRef(null);
@@ -158,7 +162,20 @@ export default function EditorView() {
     }});
   }
   const [showLogs, setShowLogs] = useState(false);
-  const [symbols, setSymbols] = useState(false);
+  const [picker,showInsert]=useState(null);
+  function requestInsert(kind,button){
+    if(!['table','figure','math','symbols','list'].includes(kind)){editorApiRef.current?.runCommand(kind);return}
+    const anchor=editorApiRef.current?.insertAnchor?.()
+    if(!anchor?.file?.toLowerCase().endsWith('.tex')){announceSync('Choose a .tex file in Code Editor first.');return}
+    const trigger=button||document.querySelector('[data-insert-menu]')||document.querySelector('[data-insert-tool="'+kind+'"]')
+    if(!trigger)return
+    showInsert(previous=>previous?.kind===kind?null:{kind,anchor,button:trigger})
+  }
+  function closeInsert(restore){
+    showInsert(null);
+    if(restore)requestAnimationFrame(()=>editorApiRef.current?.focusSource?.())
+  }
+  useEffect(()=>{showInsert(null)},[activeFile,id]);
   const [logs, setLogs] = useState([]);
   // Package files the last compile could not find (see MissingPackagesCard)
   const [missingFiles, setMissingFiles] = useState([]);
@@ -1225,9 +1242,8 @@ export default function EditorView() {
         }
       } else if (detail === 'history' || detail === 'searchAll') {
         setSidebarMode(detail); setIsSidebarOpen(true);
-      } else if (detail === 'symbols') {
-        if (workspaceMode === 'pdf') setWorkspaceMode('split');
-        setSymbols(true);
+      } else if(['table','symbols','math','list','figure'].includes(detail)){
+        requestInsert(detail)
       } else if (detail === 'line') {
         const input=await dialog.prompt({title:'Go to line',label:'Line number',defaultValue:String(editorApiRef.current?.getCursorLine() || 1),confirmLabel:'Go'});
         if (input && /^[1-9][0-9]*$/.test(input)) showSourceLine(activeFile,Number(input));
@@ -1311,10 +1327,14 @@ export default function EditorView() {
           aria-pressed={isSidebarOpen && sidebarMode===item}
           onClick={()=>{setIsSidebarOpen(!(isSidebarOpen&&sidebarMode===item));setSidebarMode(item);}}>
           <FoliaGlyph name={['description','search','history'][i]}/></button>)}
-        <button className="mt-auto" title="Keyboard shortcuts"  onClick={()=>dialog.alert({title:'Keyboard shortcuts',message:'⌘Enter  Recompile · ⌘S  Save · ⌘F  Find and replace · ⌘⇧F  Project search · Ctrl+G  Go to line · Ctrl+Alt+J  Go to PDF · ⌘⇧M  Focus mode'})}><FoliaGlyph name="help"/></button>
+        <button title="Writing assistant" aria-label="Writing assistant" aria-pressed={assistantOpen} onClick={()=>toggleAssistant(v=>!v)}><Sparkles size={20} className="ai-star" strokeWidth={1.75}/></button>
+        <button className="mt-auto" title="Keyboard shortcuts"   onClick={()=>dialog.alert({title:'Keyboard shortcuts',message:'⌘Enter  Recompile · ⌘S  Save · ⌘F  Find and replace · ⌘⇧F  Project search · Ctrl+G  Go to line · Ctrl+Alt+J  Go to PDF · ⌘⇧M  Focus mode'})}><FoliaGlyph name="help"/></button>
         <button title="Project settings" onClick={()=>setShowProjectSettings(true)}><FoliaGlyph name="settings"/></button>
       </nav>}
-      {symbols && <SymbolBox close={()=>setSymbols(false)} insert={v=>editorApiRef.current?.replaceSelection(v)}/>}
+      {picker&&picker.anchor.file===activeFile&&<InsertPanel key={picker.kind} project={project} session={picker} close={closeInsert} commit={text=>{
+        if(!editorApiRef.current?.applyTemplate(picker.anchor,picker.kind,text))return false
+        closeInsert(true);return true
+      }}/>}
       {/* 2. File tree sidebar: hidden, not unmounted, when collapsed
           (its window-event listeners serve the Header's File menu) */}
       {!focusMode && (
@@ -1363,7 +1383,7 @@ export default function EditorView() {
           onCompileClean={() => handleCompile({ clean: true })}
           onSave={handleSave}
           onJumpToPdf={jumpToPdf}
-          onEditorCommand={(command) => editorApiRef.current?.runCommand(command)}
+          onEditorCommand={requestInsert}
           lastSaved={lastSaved}
           saveProblem={saveProblem}
           saveRetrying={saveRetrying}
@@ -1564,6 +1584,8 @@ export default function EditorView() {
           />
         </div>
       </div>
+      <WritingPanel saved={()=>!!trackerRef.current&&!trackerRef.current.hasPending()&&!trackerRef.current.hasProblem()} project={project} run={handleCompile} stopCompile={handleStopCompile} flush={flushBeforeFileChange} openPanel={()=>toggleAssistant(true)} key={id} visible={assistantOpen&&!focusMode} close={()=>toggleAssistant(false)}
+        editor={editorApiRef} active={activeFile} content={content} logs={logs} loading={loading}/>
     </div>
 
       {workspaceMode==='split' && jumpToPdf && !compileFailed && !loading && /\.tex$/i.test(activeFile||'') &&

@@ -34,5 +34,18 @@ html:not(.light) .folia-logo{color:#a3deb1}
 
 .sync-badge{position:absolute;z-index:35;bottom:34px;left:24%;font-size:12px;color:white;background:#154f3be8;padding:5px 12px;box-shadow:0 2px 8px #13241422;border-radius:12px;pointer-events:none}
 .ol-pdfcontrols .zoom-text{height:23px;width:56px;font-size:12px;background:transparent;color:inherit;border:0}
+.folio-ai{background:rgb(var(--surface));max-width:40vw}
+.folio-ai header{height:40px;gap:3px}.folio-ai header button{color:rgb(var(--muted));padding:5px}.folio-ai header button[aria-pressed=true]{background:rgb(var(--sel));color:rgb(var(--accent))}
+.chat-empty{height:100%;display:grid;place-content:center;place-items:center;gap:11px;color:rgb(var(--muted));font-size:15px}
+.chat-empty svg{color:rgb(var(--accent))}
+.compose-shell{margin:10px 12px 13px 14px;position:relative}.composer{padding:9px 9px 7px;background:rgb(var(--panel));border:1px solid rgb(var(--line));border-radius:18px;box-shadow:0 2px 6px #142b3910}
+.composer:focus-within{border-color:#8bad9d;box-shadow:0 0 0 2px #2d895117}
+.composer textarea{border:none;outline:none!important;resize:none;padding:2px 4px;margin:6px 0;font-size:14px;background:transparent}
+.compose-row{display:flex;align-items:center;gap:2px}.compose-row button{padding:4px;height:28px;gap:3px}.compose-row .compose-model{min-width:0;max-width:52%;flex:0 1 auto}.compose-model span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.compose-model i{width:6px;height:6px;background:#95a499;border-radius:100%;flex-shrink:0}.compose-model i[data-ready=true]{background:var(--green-50)}
+.folio-ai .compose-row select{border:0;background:transparent;padding:2px;max-width:72px;font-size:12px}.compose-row .send-circle{background:rgb(var(--ink));color:rgb(var(--surface));width:28px;border-radius:50%;margin-left:auto}.folio-ai .send-circle:hover:not(:disabled){background:#138652!important;color:white}
+.attach-box,.connection-box{position:absolute;bottom:calc(100% + 6px);left:0;right:0;max-height:42vh;overflow:auto;background:rgb(var(--panel));border:1px solid rgb(var(--line));box-shadow:0 8px 20px #0c26201c;border-radius:12px;padding:10px;z-index:2}
+.attach-box button,.connection-box button{justify-content:space-between;width:100%}.connection-box .ai-actions button{width:auto;margin-left:auto}.connection-box select{width:100%}
+.fix-pane{flex:1;min-height:0;overflow:auto;padding:14px}.fix-top,.fix-pane label{display:flex;align-items:center;gap:8px}.fix-top{justify-content:space-between}.fix-pane label{padding:8px 0;font-size:12px}.fix-pane input{accent-color:var(--green-50)}.fix-pane details{margin:8px 0}
+
 .edge-jump:not([hidden]){position:fixed;z-index:31;display:grid;place-items:center;width:21px;height:21px;padding:0;transform:translate(-50%,-50%);border:1px solid white;border-radius:50%;color:white;background:#13834b;box-shadow:0 1px 4px #10274644;cursor:pointer}
 .edge-jump:hover{background:#085330}
